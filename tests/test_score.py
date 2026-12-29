@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
-from score import cost_from_log, read_attempt, summarize, wilson
+from score import cost_from_log, read_attempt, restarted, summarize, wilson
 
 
 def attempt(model, task, outcome, cost=1.0, i=0):
@@ -94,3 +94,9 @@ def test_missing_cost_is_priced_from_tokens(tmp_path, models, expected):
 
 def test_no_log_means_unknown_cost(tmp_path):
     assert cost_from_log(tmp_path / "missing.txt") is None
+
+
+def test_cost_of_restarted_attempts_is_reported(tmp_path):
+    (tmp_path / "result.json").write_text(json.dumps({"stats": {"n_retries": 1, "cost_usd": 8.0}}))
+    kept = [{"agent_result": {"cost_usd": 3.0}}, {"agent_result": {"cost_usd": None}}, {"agent_result": None}]
+    assert restarted(tmp_path, kept) == {"attempts": 1, "cost_usd": 5.0}

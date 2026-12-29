@@ -30,7 +30,7 @@ If a run is interrupted, run the same command again and Harbor picks up where it
 
 - An attempt passes only if every test for the task passes.
 - Running out of time or reaching the $8 cap is graded like any other attempt, so unfinished work usually counts as a fail. The pilot allows 2 hours per attempt instead of the benchmark's 8, so its scores can't be compared with the official leaderboard.
-- Sandbox, API and grader failures are shown but don't count for or against a model. Their cost still counts.
+- Sandbox, API and grader failures are shown but don't count for or against a model. Their cost still counts. Harbor restarts some of them and deletes the first try, so that cost is shown separately, not per model.
 - "Solved every time" only includes tasks where every planned attempt was graded.
 - Three tasks are enough to test the setup, not to draw conclusions about models.
 

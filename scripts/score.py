@@ -142,6 +142,13 @@ def summarize(attempts, tries):
     }
 
 
+def restarted(job, results):
+    """Harbor deletes an attempt it restarts, but keeps its cost in the job total."""
+    stats = json.loads((job / "result.json").read_text())["stats"]
+    kept = sum((r.get("agent_result") or {}).get("cost_usd") or 0 for r in results)
+    return {"attempts": stats.get("n_retries") or 0, "cost_usd": max(0.0, (stats.get("cost_usd") or 0) - kept)}
+
+
 def export(job_dir, out):
     job = Path(job_dir)
     paths = sorted(job.glob("*/result.json"))
@@ -155,7 +162,8 @@ def export(job_dir, out):
         if a["cost_usd"] is None:
             a["cost_usd"] = cost_from_log(path.parent / "agent" / "claude-code.txt")
     data = {"run": job.name, "sample": False,
-            "date": max(a["started_at"] for a in attempts)[:10], **summarize(attempts, tries)}
+            "date": max(a["started_at"] for a in attempts)[:10], "restarted": restarted(job, results),
+            **summarize(attempts, tries)}
     out.write_text(json.dumps(data, indent=1) + "\n")
     for r in data["models"]:
         cost = "cost unknown" if r["cost_usd"] is None else f"${r['cost_usd']:.2f}"
@@ -165,6 +173,8 @@ def export(job_dir, out):
             hit = [t for t, tries_ in data["attempts"][r["model"]].items() if any(a["outcome"] == outcome for a in tries_)]
             if hit:
                 print(f"  {label} at least once: {', '.join(hit)}")
+    if lost := data["restarted"]["attempts"]:
+        print(f"Restarted after a technical failure: {lost} attempts, ${data['restarted']['cost_usd']:.2f} on top of the costs above")
     print(f"Wrote {out}")
 
 
