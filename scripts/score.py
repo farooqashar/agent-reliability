@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Used only when Harbor couldn't price an attempt. Checked 2026-12-29 at
 # https://platform.claude.com/docs/en/about-claude/pricing
 PRICES = {"claude-opus-5-6": (4, 20, 0.20, 5, 8), "claude-sonnet-5-6": (2, 10, 0.10, 2.50, 4)}
+WEB_SEARCH = 0.01  # each
 
 
 def wilson(passes, n, z=1.96):
@@ -58,17 +59,16 @@ def cost_from_log(log):
         return None
     if not last or not last.get("modelUsage"):
         return None
-    # The log splits cache writes by lifetime for the session, not for each model.
-    split = (last.get("usage") or {}).get("cache_creation") or {}
-    short, long = (split.get(f"ephemeral_{k}_input_tokens") or 0 for k in ("5m", "1h"))
-    long_share = long / (short + long) if short + long else 0
     total = 0.0
     for model, u in last["modelUsage"].items():
         price = PRICES.get(model.split("[")[0])
         if price:
-            read, write = u.get("cacheReadInputTokens", 0), u.get("cacheCreationInputTokens", 0)
-            total += (u["inputTokens"] * price[0] + u["outputTokens"] * price[1] + read * price[2]
-                      + write * (price[3] * (1 - long_share) + price[4] * long_share)) / 1e6
+            # Cache writes with no reported lifetime are priced as 5-minute ones.
+            long = u.get("cacheCreationEphemeral1hInputTokens", 0)
+            short = u.get("cacheCreationInputTokens", 0) - long
+            total += (u["inputTokens"] * price[0] + u["outputTokens"] * price[1]
+                      + u.get("cacheReadInputTokens", 0) * price[2] + short * price[3] + long * price[4]) / 1e6
+            total += u.get("webSearchRequests", 0) * WEB_SEARCH
         elif u.get("costBasis") != "unknown" and u.get("costUSD") is not None:
             total += u["costUSD"]
         else:

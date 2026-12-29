@@ -76,16 +76,17 @@ def usage(**k):
     return {"inputTokens": 0, "outputTokens": 0, "cacheReadInputTokens": 0, "cacheCreationInputTokens": 0, **k}
 
 
-@pytest.mark.parametrize("models,split,expected", [
-    ({"claude-opus-5-6": usage(inputTokens=M, outputTokens=M, cacheReadInputTokens=M, cacheCreationInputTokens=M)}, {}, 29.2),
-    ({"claude-opus-5-6[1m]": usage(cacheCreationInputTokens=M)}, {"ephemeral_1h_input_tokens": 5}, 8),
-    ({"claude-opus-5-6": usage(inputTokens=M), "other": usage(costUSD=0.5)}, {}, 4.5),
-    ({"claude-opus-5-6": usage(inputTokens=M), "other": usage(costUSD=0.5, costBasis="unknown")}, {}, None),
+@pytest.mark.parametrize("models,expected", [
+    ({"claude-opus-5-6": usage(inputTokens=M, outputTokens=M, cacheReadInputTokens=M, cacheCreationInputTokens=M)}, 29.2),
+    ({"claude-opus-5-6[1m]": usage(cacheCreationInputTokens=2 * M, cacheCreationEphemeral1hInputTokens=M)}, 13),
+    ({"claude-opus-5-6": usage(inputTokens=M, webSearchRequests=10)}, 4.1),
+    ({"claude-opus-5-6": usage(inputTokens=M), "other": usage(costUSD=0.5)}, 4.5),
+    ({"claude-opus-5-6": usage(inputTokens=M), "other": usage(costUSD=0.5, costBasis="unknown")}, None),
 ])
-def test_missing_cost_is_priced_from_tokens(tmp_path, models, split, expected):
+def test_missing_cost_is_priced_from_tokens(tmp_path, models, expected):
     log = tmp_path / "claude-code.txt"
     early = {"type": "result", "modelUsage": {"claude-opus-5-6": usage(inputTokens=9 * M)}}
-    last = {"type": "result", "modelUsage": models, "usage": {"cache_creation": split}}
+    last = {"type": "result", "modelUsage": models}
     log.write_text("not json\n" + json.dumps(early) + "\n" + json.dumps(last) + "\n")
     got = cost_from_log(log)
     assert got is None if expected is None else got == pytest.approx(expected)
