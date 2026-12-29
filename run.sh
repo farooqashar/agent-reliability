@@ -19,6 +19,6 @@ read -r -p "Start this run? It uses paid credits. Type yes: " answer
 # Keep a Mac awake while the run is going.
 awake=(); command -v caffeinate >/dev/null && awake=(caffeinate -i)
 ${awake[@]+"${awake[@]}"} uvx --python 3.13 --from 'harbor[sbx]==0.32.0' harbor run -c "$config" --yes
-# A setup check is not a result, so it must not replace what the site shows.
-out=site/results.json; grep -q 'claude-code' "$config" || out="jobs/$name/summary.json"
+# One try per task says nothing about reliability, so it must not replace what the site shows.
+out=site/results.json; grep -q '^n_samples: 1$' "$config" && out="jobs/$name/summary.json"
 uv run --quiet scripts/score.py export "jobs/$name" "$out"
