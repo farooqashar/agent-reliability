@@ -1,10 +1,11 @@
+import json
 import sys
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
-from score import read_attempt, summarize, wilson
+from score import cost_from_log, read_attempt, summarize, wilson
 
 
 def attempt(model, task, outcome, cost=1.0, i=0):
@@ -66,3 +67,29 @@ def test_outcomes(change, expected):
     row = read_attempt(BASE | change)
     assert row["outcome"] == expected
     assert (row["model"], row["task"], row["seconds"]) == ("claude-opus-5-6", "some-task", 120)
+
+
+M = 1_000_000
+
+
+def usage(**k):
+    return {"inputTokens": 0, "outputTokens": 0, "cacheReadInputTokens": 0, "cacheCreationInputTokens": 0, **k}
+
+
+@pytest.mark.parametrize("models,split,expected", [
+    ({"claude-opus-5-6": usage(inputTokens=M, outputTokens=M, cacheReadInputTokens=M, cacheCreationInputTokens=M)}, {}, 29.2),
+    ({"claude-opus-5-6[1m]": usage(cacheCreationInputTokens=M)}, {"ephemeral_1h_input_tokens": 5}, 8),
+    ({"claude-opus-5-6": usage(inputTokens=M), "other": usage(costUSD=0.5)}, {}, 4.5),
+    ({"claude-opus-5-6": usage(inputTokens=M), "other": usage(costUSD=0.5, costBasis="unknown")}, {}, None),
+])
+def test_missing_cost_is_priced_from_tokens(tmp_path, models, split, expected):
+    log = tmp_path / "claude-code.txt"
+    early = {"type": "result", "modelUsage": {"claude-opus-5-6": usage(inputTokens=9 * M)}}
+    last = {"type": "result", "modelUsage": models, "usage": {"cache_creation": split}}
+    log.write_text("not json\n" + json.dumps(early) + "\n" + json.dumps(last) + "\n")
+    got = cost_from_log(log)
+    assert got is None if expected is None else got == pytest.approx(expected)
+
+
+def test_no_log_means_unknown_cost(tmp_path):
+    assert cost_from_log(tmp_path / "missing.txt") is None
