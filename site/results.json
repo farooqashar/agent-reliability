@@ -1,0 +1,173 @@
+{
+ "run": "example",
+ "sample": true,
+ "date": "2026-01-01",
+ "tries": 3,
+ "tasks": [
+  "react-lead-form",
+  "session-window-debug",
+  "wal-recovery-ordering"
+ ],
+ "models": [
+  {
+   "model": "claude-opus-5-6",
+   "graded": 9,
+   "passed": 8,
+   "invalid": 0,
+   "pass_rate": 0.8888888888888888,
+   "pass_rate_range": [
+    0.5649937852319399,
+    0.9801096286728695
+   ],
+   "complete_tasks": 3,
+   "solved_every_time": 2,
+   "solved_at_least_once": 3,
+   "cost_usd": 15.75,
+   "cost_per_solve_usd": 1.96875,
+   "median_seconds": 2678
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "graded": 8,
+   "passed": 3,
+   "invalid": 1,
+   "pass_rate": 0.375,
+   "pass_rate_range": [
+    0.13684175946152105,
+    0.6942621454161981
+   ],
+   "complete_tasks": 2,
+   "solved_every_time": 0,
+   "solved_at_least_once": 1,
+   "cost_usd": 23.88,
+   "cost_per_solve_usd": 7.96,
+   "median_seconds": 1352.0
+  }
+ ],
+ "attempts": {
+  "claude-haiku-5-5": {
+   "react-lead-form": [
+    {
+     "outcome": "fail",
+     "cost_usd": 1.87,
+     "seconds": 1190,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.62,
+     "seconds": 2938,
+     "error": null
+    },
+    {
+     "outcome": "invalid",
+     "cost_usd": 1.93,
+     "seconds": 1340,
+     "error": "ApiOverloadedError"
+    }
+   ],
+   "session-window-debug": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.37,
+     "seconds": 1514,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 2.89,
+     "seconds": 2987,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 3.84,
+     "seconds": 2963,
+     "error": null
+    }
+   ],
+   "wal-recovery-ordering": [
+    {
+     "outcome": "fail",
+     "cost_usd": 2.76,
+     "seconds": 803,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 3.93,
+     "seconds": 790,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 2.67,
+     "seconds": 1145,
+     "error": null
+    }
+   ]
+  },
+  "claude-opus-5-6": {
+   "react-lead-form": [
+    {
+     "outcome": "pass",
+     "cost_usd": 2.3,
+     "seconds": 886,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.72,
+     "seconds": 2857,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.27,
+     "seconds": 2916,
+     "error": null
+    }
+   ],
+   "session-window-debug": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.97,
+     "seconds": 1217,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.18,
+     "seconds": 797,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.22,
+     "seconds": 2794,
+     "error": null
+    }
+   ],
+   "wal-recovery-ordering": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.28,
+     "seconds": 2987,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.17,
+     "seconds": 2678,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.64,
+     "seconds": 952,
+     "error": null
+    }
+   ]
+  }
+ }
+}

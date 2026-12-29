@@ -1,0 +1,68 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+from score import read_attempt, summarize, wilson
+
+
+def attempt(model, task, outcome, cost=1.0, i=0):
+    return {"model": model, "task": task, "outcome": outcome, "cost_usd": cost,
+            "seconds": 60.0, "error": None, "started_at": f"2026-01-01T00:00:{i:02d}Z"}
+
+
+def run(cells, tries=3, cost=1.0):
+    codes = {"P": "pass", "F": "fail", "x": "invalid"}
+    return summarize([attempt(m, t, codes[c], cost, i) for (m, t), s in cells.items() for i, c in enumerate(s)], tries)
+
+
+def test_a_lucky_pass_is_not_consistency():
+    m = run({("a", "t1"): "PPP", ("a", "t2"): "PFF"})["models"][0]
+    assert (m["passed"], m["graded"]) == (4, 6)
+    assert (m["solved_every_time"], m["solved_at_least_once"]) == (1, 2)
+    assert m["cost_per_solve_usd"] == pytest.approx(6 / 4)
+
+
+def test_ungraded_attempts_are_not_failures_but_do_cost_money():
+    m = run({("a", "t1"): "PPx", ("a", "t2"): "PPP"})["models"][0]
+    assert m["pass_rate"] == 1 and m["invalid"] == 1
+    assert m["complete_tasks"] == 1  # t1 lacks a third graded try
+    assert m["cost_per_solve_usd"] == pytest.approx(6 / 5)
+
+
+def test_consistency_outranks_a_higher_pass_rate():
+    d = run({("steady", "t1"): "PPP", ("steady", "t2"): "FFF", ("streaky", "t1"): "PPF", ("streaky", "t2"): "PPF"})
+    assert [m["model"] for m in d["models"]] == ["steady", "streaky"]
+
+
+def test_no_passes_and_unknown_cost():
+    m = run({("a", "t1"): "FFF"})["models"][0]
+    assert m["cost_per_solve_usd"] is None and m["cost_usd"] == 3
+    assert run({("a", "t1"): "PPP"}, cost=None)["models"][0]["cost_usd"] is None
+
+
+def test_wilson():
+    assert wilson(0, 0) is None
+    assert wilson(5, 10) == pytest.approx([0.2366, 0.7634], abs=1e-4)
+    assert wilson(3, 3)[1] == 1
+
+
+BASE = {"agent_info": {"name": "claude-code", "model_info": {"name": "claude-opus-5-6", "provider": "anthropic"}},
+        "task_name": "terminal-bench/some-task", "reward_valid": True, "verifier_result": {"rewards": {"reward": 1.0}},
+        "agent_result": {"cost_usd": 2.5}, "exception_info": None, "started_at": "2026-01-01T00:00:00Z",
+        "agent_execution": {"started_at": "2026-01-01T00:00:00Z", "finished_at": "2026-01-01T00:02:00Z"}}
+
+
+@pytest.mark.parametrize("change,expected", [
+    ({}, "pass"),
+    ({"verifier_result": {"rewards": {"reward": 0.0}}}, "fail"),
+    ({"reward_valid": False, "exception_info": {"exception_type": "ApiOverloadedError"}}, "invalid"),
+    ({"reward_valid": False, "verifier_result": None}, "invalid"),
+    # Running out of time still gets graded, so it counts.
+    ({"verifier_result": {"rewards": {"reward": 0.0}}, "exception_info": {"exception_type": "AgentTimeoutError"}}, "fail"),
+])
+def test_outcomes(change, expected):
+    row = read_attempt(BASE | change)
+    assert row["outcome"] == expected
+    assert (row["model"], row["task"], row["seconds"]) == ("claude-opus-5-6", "some-task", 120)

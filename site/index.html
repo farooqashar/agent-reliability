@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent reliability</title>
+<meta name="claude:search" content="A leaderboard of how reliably AI coding agents solve the same task over repeated attempts. It ranks models by how many tasks they solve every single time, shows every attempt as a pass or fail square, and compares cost per solved task. Blue and white report with a grid of attempts.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf2fb);--soft:light-dark(#50617a,#a3b4c9);--field:light-dark(#4fb3e8,#123a57);--fieldink:light-dark(#10223a,#eaf2fb);--line:light-dark(#d9e2ec,#24364c);--pass:light-dark(#10223a,#8fd0f5);--passink:light-dark(#fff,#0b1726);--fail:light-dark(#fff,#0b1726);--accent:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:18ch;text-wrap:balance}h2{font-size:28px}
+p{max-width:68ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.top{background:var(--field);color:var(--fieldink)}
+.notice{background:var(--accent);color:#10223a;font-weight:600;padding:10px max(5vw,16px)}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;margin-top:36px}
+.models h3{margin:0;font-size:18px}.big{font-size:56px;margin:6px 0 2px}.models p{margin:4px 0}
+.pair{margin-top:14px;font-size:14px}.pair div{display:flex;justify-content:space-between;gap:12px}
+.bar{height:12px;background:light-dark(#ffffff80,#ffffff1f);border-radius:0 4px 4px 0;margin:3px 0 10px}.bar i{display:block;height:100%;background:var(--fieldink);border-radius:0 4px 4px 0}.bar.hot i{background:var(--accent)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:20px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-top:1px solid var(--line);vertical-align:top}thead th{border:0;color:var(--soft);font-weight:400;font-size:14px}
+.tries{display:flex;flex-wrap:wrap;gap:4px}.try{width:32px;height:32px;border:2px solid var(--pass);border-radius:4px;background:var(--fail);color:var(--ink);font:600 15px Inter,sans-serif;padding:0;cursor:default}
+.try.pass{background:var(--pass);color:var(--passink)}.try.invalid{border-style:dotted;border-color:var(--soft);color:var(--soft)}
+.try:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.note{color:var(--soft);font-size:14px;margin:6px 0 0}
+#tip{position:fixed;z-index:2;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:6px;pointer-events:none;max-width:240px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 40px;margin-top:16px}.how p{margin:0}
+.lower{border-top:1px solid var(--line)}
+@media(max-width:600px){th,td{padding-right:10px}.try{width:28px;height:28px}}
+</style></head><body>
+<div class="notice" id="sample" hidden>Example data. These results are made up to show the layout.</div>
+<header class="band top"><div class="in"><h1 id="headline">Loading results</h1><p id="sub"></p><div class="models" id="models"></div></div></header>
+<main>
+<section class="band"><div class="in"><h2>Every attempt</h2><p>Each square is one fresh attempt at the same task. A filled tick passed all of the task's tests, and an empty cross did not. A dot means the attempt couldn't be graded, so it isn't counted.</p>
+<div class="scroll"><table id="grid"></table></div></div></section>
+<section class="band lower"><div class="in"><h2>Cost and time</h2><div class="scroll"><table id="costs"></table></div>
+<p class="note">Cost is the agent's own estimate of Claude usage. It includes failed and ungraded attempts and leaves out sandbox time. The likely range is a 95% interval that treats attempts as independent, so with few tasks it understates the real uncertainty.</p></div></section>
+<section class="band lower"><div class="in"><h2>How it works</h2><div class="how">
+<p>Tasks come unchanged from <a href="https://github.com/harbor-framework/terminal-bench">Terminal-Bench 4.1</a>, a public benchmark. A task counts as passed only if all of its tests pass.</p>
+<p>Every attempt starts in a new Docker cloud sandbox, run with <a href="https://github.com/laude-institute/harbor">Harbor</a>. Nothing carries over between attempts.</p>
+<p>Models are ranked by the share of tasks solved on every try, then by overall pass rate. Models may have seen public tasks in training, which can lift scores.</p>
+</div></div></section></main>
+<div id="tip" role="status" hidden></div>
+<script>{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const NAMES={'claude-opus-5-6':'Claude Opus 5.6','claude-sonnet-5-6':'Claude Sonnet 5.6','claude-haiku-5-5':'Claude Haiku 5.5'};
+const name=m=>NAMES[m]||m,pct=x=>x==null?'n/a':Math.round(x*100)+'%',usd=x=>x==null?'n/a':'$'+x.toFixed(2),mins=s=>s==null?'n/a':s<60?Math.round(s)+' sec':Math.round(s/60)+' min';
+const words=t=>{t=t.replaceAll('-',' ');return t.startsWith('wal ')?'WAL'+t.slice(3):t[0].toUpperCase()+t.slice(1)};
+const LABEL={pass:['✓','Passed'],fail:['✕','Failed'],invalid:['·','Not graded']};
+const tableHTML=(head,rows)=>`<thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody>`;
+function draw(d){
+ $('sample').hidden=!d.sample;
+ const ms=d.models,rate=m=>m.complete_tasks?m.solved_every_time/m.complete_tasks:null,top=ms[0],r=rate(top),tie=ms.length>1&&ms.every(m=>rate(m)===r);
+ $('headline').textContent=r==null?'Not enough graded attempts yet':tie?`Every model solved ${pct(r)} of tasks every time`:`${name(top.model)} solved ${pct(r)} of tasks every time`;
+ $('sub').textContent=`${d.tasks.length} tasks, ${d.tries} tries each per model. Run finished ${new Date(d.date+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}.`;
+ const bar=(l,v,t,hot)=>`<div><span>${l}</span><b>${t}</b></div><div class="bar ${hot}"><i style="width:${(v||0)*100}%"></i></div>`;
+ $('models').innerHTML=ms.map(m=>{const n=m.complete_tasks;return `<div><h3>${esc(name(m.model))}</h3><div class="big">${pct(rate(m))}</div><p>of tasks solved every time</p><div class="pair">${bar('Solved at least once',n?m.solved_at_least_once/n:0,`${m.solved_at_least_once} of ${n}`,'')}${bar('Solved every time',rate(m),`${m.solved_every_time} of ${n}`,'hot')}</div></div>`}).join('');
+ $('grid').innerHTML=tableHTML(['Task',...ms.map(m=>esc(name(m.model)))],d.tasks.map(t=>[esc(words(t)),...ms.map(m=>`<div class="tries">${d.attempts[m.model][t].map((a,i)=>{const [s,l]=LABEL[a.outcome],tip=`Try ${i+1}: ${l}. ${usd(a.cost_usd)}, ${mins(a.seconds)}${a.error?'. '+a.error:''}`;return `<button class="try ${esc(a.outcome)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${s}</button>`}).join('')}</div>`)]));
+ $('costs').innerHTML=tableHTML(['Model','Attempts passed','Likely range','Cost per solve','Total cost','Typical time','Not graded'],ms.map(m=>[esc(name(m.model)),`${m.passed} of ${m.graded}`,m.pass_rate_range?m.pass_rate_range.map(pct).join(' to '):'n/a',usd(m.cost_per_solve_usd),usd(m.cost_usd),mins(m.median_seconds),m.invalid]));
+}
+const tip=$('tip'),show=e=>{const b=e.target.closest?.('.try');tip.hidden=!b;if(!b)return;tip.textContent=b.dataset.tip;const q=b.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,q.left+q.width/2-w/2))+'px';tip.style.top=(q.top>70?q.top-tip.offsetHeight-6:q.bottom+6)+'px'};
+for(const ev of ['pointerover','focusin','click'])addEventListener(ev,show);addEventListener('scroll',()=>tip.hidden=true,true);
+fetch('results.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(draw).catch(()=>{$('headline').textContent='No results yet';$('sub').textContent='Run a benchmark first, then reload this page.'});
+}</script></body></html>

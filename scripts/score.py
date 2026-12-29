@@ -1,0 +1,148 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["pyyaml>=6"]
+# ///
+"""Plan a run, or turn Harbor's results into site/results.json.
+
+    score.py plan runs/pilot.yaml
+    score.py export jobs/pilot [output file]
+
+Only numbers leave the jobs folder: no transcripts, commands or keys.
+"""
+
+import json
+import math
+import statistics
+import sys
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def wilson(passes, n, z=1.96):
+    """95% range for a pass rate. Behaves sensibly for small n and for 0% or 100%."""
+    if not n:
+        return None
+    p, d = passes / n, 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [max(0.0, mid - half), min(1.0, mid + half)]
+
+
+def seconds(span):
+    if not span or not span.get("started_at") or not span.get("finished_at"):
+        return None
+    start, end = (datetime.fromisoformat(span[k].replace("Z", "+00:00")) for k in ("started_at", "finished_at"))
+    return (end - start).total_seconds()
+
+
+def read_attempt(result):
+    """One Harbor result -> one row. outcome is pass, fail or invalid.
+
+    Invalid means we never got a fair grade (sandbox, API or grader failure).
+    It is reported but never counted against the model.
+    """
+    info = result["agent_info"]
+    model = (info.get("model_info") or {}).get("name") or info["name"]
+    rewards = (result.get("verifier_result") or {}).get("rewards") or {}
+    reward = rewards.get("reward")
+    if not result.get("reward_valid") or reward is None:
+        outcome = "invalid"
+    else:
+        outcome = "pass" if reward >= 1 else "fail"
+    return {
+        "model": model.split("/")[-1],
+        "task": result["task_name"].split("/")[-1],
+        "outcome": outcome,
+        "cost_usd": (result.get("agent_result") or {}).get("cost_usd"),
+        "seconds": seconds(result.get("agent_execution")),
+        "error": (result.get("exception_info") or {}).get("exception_type"),
+        "started_at": result.get("started_at") or "",
+    }
+
+
+def summarize(attempts, tries):
+    models, tasks = sorted({a["model"] for a in attempts}), sorted({a["task"] for a in attempts})
+    cells = defaultdict(list)
+    for a in sorted(attempts, key=lambda a: a["started_at"]):
+        cells[a["model"], a["task"]].append(a)
+    rows = []
+    for model in models:
+        mine = [a for t in tasks for a in cells[model, t]]
+        graded = [a for a in mine if a["outcome"] != "invalid"]
+        passes = sum(a["outcome"] == "pass" for a in graded)
+        # Consistency is only fair on tasks where every planned try was graded.
+        full = []
+        for t in tasks:
+            got = [a["outcome"] == "pass" for a in cells[model, t] if a["outcome"] != "invalid"]
+            if len(got) >= tries:
+                full.append(got)
+        # Invalid attempts cost money too, so they stay in the bill.
+        costs = [a["cost_usd"] for a in mine]
+        cost = sum(costs) if costs and None not in costs else None
+        times = [a["seconds"] for a in graded if a["seconds"] is not None]
+        rows.append({
+            "model": model,
+            "graded": len(graded), "passed": passes, "invalid": len(mine) - len(graded),
+            "pass_rate": passes / len(graded) if graded else None,
+            "pass_rate_range": wilson(passes, len(graded)),
+            "complete_tasks": len(full),
+            "solved_every_time": sum(all(g) for g in full),
+            "solved_at_least_once": sum(any(g) for g in full),
+            "cost_usd": cost,
+            "cost_per_solve_usd": cost / passes if cost is not None and passes else None,
+            "median_seconds": statistics.median(times) if times else None,
+        })
+    rows.sort(key=lambda r: (-(r["solved_every_time"] / r["complete_tasks"] if r["complete_tasks"] else -1),
+                             -(r["pass_rate"] if r["pass_rate"] is not None else -1), r["model"]))
+    return {
+        "tries": tries, "tasks": tasks, "models": rows,
+        "attempts": {m: {t: [{k: a[k] for k in ("outcome", "cost_usd", "seconds", "error")}
+                             for a in cells[m, t]] for t in tasks} for m in models},
+    }
+
+
+def export(job_dir, out):
+    job = Path(job_dir)
+    results = [json.loads(p.read_text()) for p in sorted(job.glob("*/result.json"))]
+    if not results:
+        sys.exit(f"No finished attempts in {job}")
+    config = json.loads((job / "config.json").read_text())
+    tries = config.get("n_samples") or config.get("n_attempts") or 1
+    attempts = [read_attempt(r) for r in results]
+    data = {"run": job.name, "sample": False,
+            "date": max(a["started_at"] for a in attempts)[:10], **summarize(attempts, tries)}
+    out.write_text(json.dumps(data, indent=1) + "\n")
+    for r in data["models"]:
+        cost = "cost unknown" if r["cost_usd"] is None else f"${r['cost_usd']:.2f}"
+        print(f"{r['model']}: {r['passed']}/{r['graded']} passed, {r['solved_every_time']}/{r['complete_tasks']} "
+              f"tasks solved every time, {r['invalid']} not graded, {cost}")
+    print(f"Wrote {out}")
+
+
+def plan(path):
+    import yaml
+    c = yaml.safe_load(Path(path).read_text())
+    n = len(c["tasks"]) * c.get("n_samples", 1)
+    print(f"{Path(path).stem}: {len(c['tasks'])} tasks x {c.get('n_samples', 1)} tries")
+    ceiling = 0.0
+    for a in c["agents"]:
+        cap = (a.get("kwargs") or {}).get("max_budget_usd")
+        print(f"  {a.get('model_name', a['name'])}: {n} attempts" + (f", stops at ${cap} each" if cap else ""))
+        if a["name"] == "claude-code":
+            ceiling = math.inf if cap is None else ceiling + n * float(cap)
+    print(f"Claude spending cap before retries: {'NONE SET' if ceiling == math.inf else f'${ceiling:.0f}'}")
+
+
+if __name__ == "__main__":
+    match sys.argv[1:]:
+        case ["plan", path]:
+            plan(path)
+        case ["export", job]:
+            export(job, ROOT / "site" / "results.json")
+        case ["export", job, out]:
+            export(job, Path(out))
+        case _:
+            sys.exit(__doc__)
