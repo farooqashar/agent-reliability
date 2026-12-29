@@ -1,0 +1,41 @@
+# Candidate tasks for the full run, tried with the benchmark's own solutions. No Claude tokens.
+# Chosen before seeing any model's results: no GPU or multi-container setup, at most 4 CPUs
+# and 8 GB, and a spread of subjects. Tasks that don't pass here are dropped.
+job_name: candidates
+jobs_dir: jobs
+n_samples: 1
+n_concurrent_trials: 6
+environment: {type: sbx, kwargs: {target: cloud, lifetime: 7200}}
+retry: {max_retries: 2}
+agents: [{name: oracle}]
+tasks:
+  # Software
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/session-window-debug, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/mvcc-lsm-compaction, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/react-lead-form, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/bun-sourcemap-leak, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/vf2-speedup-networkx, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/photonic-waveguide-routing, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/telecom-entity-resolution, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/vba-userform-port, source: terminal-bench-4.1}
+  # Machine learning
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/embedding-drift-monitor, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/mp-checkpoint-consolidation, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/risk-scorer-replay, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/pretrain-shard-corruption, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/vllm-deepseek-streaming, source: terminal-bench-4.1}
+  # Operations
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/cargo-flight-dispatch, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/fin-saccr-rwa, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/production-planning, source: terminal-bench-4.1}
+  # Science
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/foodstuff-beta-activity, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/glycan-ms2-elucidation, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/sound-change-cascade, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/roy-polymorph-cn, source: terminal-bench-4.1}
+  # Hardware
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/cad-model, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/retro-console-soc, source: terminal-bench-4.1}
+  # Media
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/music-harmony, source: terminal-bench-4.1}
+  - {git_url: "https://github.com/harbor-framework/terminal-bench.git", git_commit_id: 4070d6cef56a7d20cb5dc98d5e10ada88a6b9440, path: tasks/layout-config-recreation, source: terminal-bench-4.1}

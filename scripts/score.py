@@ -161,6 +161,10 @@ def export(job_dir, out):
         cost = "cost unknown" if r["cost_usd"] is None else f"${r['cost_usd']:.2f}"
         print(f"{r['model']}: {r['passed']}/{r['graded']} passed, {r['solved_every_time']}/{r['complete_tasks']} "
               f"tasks solved every time, {r['invalid']} not graded, {cost}")
+        for outcome, label in (("fail", "failed"), ("invalid", "not graded")):
+            hit = [t for t, tries_ in data["attempts"][r["model"]].items() if any(a["outcome"] == outcome for a in tries_)]
+            if hit:
+                print(f"  {label} at least once: {', '.join(hit)}")
     print(f"Wrote {out}")
 
 

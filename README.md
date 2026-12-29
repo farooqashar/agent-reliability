@@ -21,7 +21,8 @@ You need [uv](https://docs.astral.sh/uv/), a Docker account with Cloud Sandboxes
 2. Run `cp .env.example .env` and fill in the three values. Git ignores `.env`.
 3. Run `./run.sh check`. It tests the setup with the benchmark's own solutions and uses no Claude tokens. All three should pass.
 4. Run `./run.sh pilot`. It shows the number of attempts and the spending cap, then waits for you to type `yes`.
-5. Run `python3 -m http.server -d site` and open http://localhost:8000.
+5. For the full run, start with `./run.sh candidates`. It tries 24 tasks with the benchmark's own solutions, uses no Claude tokens, and lists any task that can't be graded.
+6. Run `python3 -m http.server -d site` and open http://localhost:8000.
 
 If a run is interrupted, run the same command again and Harbor picks up where it stopped.
 
