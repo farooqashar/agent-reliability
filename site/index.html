@@ -36,7 +36,7 @@ th,td{text-align:left;padding:14px 16px 14px 0;border-top:1px solid var(--line);
 <section class="band"><div class="in"><h2>Every attempt</h2><p>Each square is one fresh attempt at the same task. A filled tick passed all of the task's tests, and an empty cross did not. A dot means the attempt couldn't be graded, so it isn't counted.</p>
 <div class="scroll"><table id="grid"></table></div></div></section>
 <section class="band lower"><div class="in"><h2>Cost and time</h2><div class="scroll"><table id="costs"></table></div>
-<p class="note">Cost is the agent's own estimate of Claude usage. It includes failed and ungraded attempts and leaves out sandbox time. The likely range is a 95% interval that treats attempts as independent, so with few tasks it understates the real uncertainty.</p></div></section>
+<p class="note">Cost is estimated from Claude usage at list prices. It includes failed and ungraded attempts and leaves out sandbox time. The likely range is a 95% interval that treats attempts as independent, so with few tasks it understates the real uncertainty.</p></div></section>
 <section class="band lower"><div class="in"><h2>How it works</h2><div class="how">
 <p>Tasks come unchanged from <a href="https://github.com/harbor-framework/terminal-bench">Terminal-Bench 4.1</a>, a public benchmark. A task counts as passed only if all of its tests pass.</p>
 <p>Every attempt starts in a new Docker cloud sandbox, run with <a href="https://github.com/laude-institute/harbor">Harbor</a>. Nothing carries over between attempts.</p>

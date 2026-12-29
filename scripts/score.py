@@ -20,6 +20,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Dollars per million tokens: input, output, cache read, 5-minute and 1-hour cache write.
+# Used only when Harbor couldn't price an attempt. Checked 2026-12-29 at
+# https://platform.claude.com/docs/en/about-claude/pricing
+PRICES = {"claude-opus-5-6": (4, 20, 0.20, 5, 8), "claude-sonnet-5-6": (2, 10, 0.10, 2.50, 4)}
+WEB_SEARCH = 0.01  # each
+
 
 def wilson(passes, n, z=1.96):
     """95% range for a pass rate. Behaves sensibly for small n and for 0% or 100%."""
@@ -36,6 +42,38 @@ def seconds(span):
         return None
     start, end = (datetime.fromisoformat(span[k].replace("Z", "+00:00")) for k in ("started_at", "finished_at"))
     return (end - start).total_seconds()
+
+
+def cost_from_log(log):
+    """Price an attempt from the token totals in Claude Code's last result, or None."""
+    last = None
+    try:
+        for line in log.read_text(errors="replace").splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(event, dict) and event.get("type") == "result":
+                last = event
+    except OSError:
+        return None
+    if not last or not last.get("modelUsage"):
+        return None
+    total = 0.0
+    for model, u in last["modelUsage"].items():
+        price = PRICES.get(model.split("[")[0])
+        if price:
+            # Cache writes with no reported lifetime are priced as 5-minute ones.
+            long = u.get("cacheCreationEphemeral1hInputTokens", 0)
+            short = u.get("cacheCreationInputTokens", 0) - long
+            total += (u["inputTokens"] * price[0] + u["outputTokens"] * price[1]
+                      + u.get("cacheReadInputTokens", 0) * price[2] + short * price[3] + long * price[4]) / 1e6
+            total += u.get("webSearchRequests", 0) * WEB_SEARCH
+        elif u.get("costBasis") != "unknown" and u.get("costUSD") is not None:
+            total += u["costUSD"]
+        else:
+            return None
+    return total
 
 
 def read_attempt(result):
@@ -106,12 +144,16 @@ def summarize(attempts, tries):
 
 def export(job_dir, out):
     job = Path(job_dir)
-    results = [json.loads(p.read_text()) for p in sorted(job.glob("*/result.json"))]
+    paths = sorted(job.glob("*/result.json"))
+    results = [json.loads(p.read_text()) for p in paths]
     if not results:
         sys.exit(f"No finished attempts in {job}")
     config = json.loads((job / "config.json").read_text())
     tries = config.get("n_samples") or config.get("n_attempts") or 1
     attempts = [read_attempt(r) for r in results]
+    for a, path in zip(attempts, paths):
+        if a["cost_usd"] is None:
+            a["cost_usd"] = cost_from_log(path.parent / "agent" / "claude-code.txt")
     data = {"run": job.name, "sample": False,
             "date": max(a["started_at"] for a in attempts)[:10], **summarize(attempts, tries)}
     out.write_text(json.dumps(data, indent=1) + "\n")
