@@ -6,8 +6,8 @@ from pathlib import Path
 from score import summarize
 
 random.seed(7)
-ODDS = {"claude-opus-5-6": {"session-window-debug": "PPP", "wal-recovery-ordering": "PFP", "react-lead-form": "PPP"},
-        "claude-haiku-5-5": {"session-window-debug": "PFP", "wal-recovery-ordering": "FFF", "react-lead-form": "FPx"}}
+ODDS = {"claude-opus-5-6": {"session-window-debug": "PPP", "mvcc-lsm-compaction": "PFP", "react-lead-form": "PPP"},
+        "claude-haiku-5-5": {"session-window-debug": "PFP", "mvcc-lsm-compaction": "FFF", "react-lead-form": "FPx"}}
 WORD = {"P": "pass", "F": "fail", "x": "invalid"}
 attempts = [{"model": m, "task": t, "outcome": WORD[c], "cost_usd": round(random.uniform(1, 4), 2),
              "seconds": random.randint(600, 3000), "error": "ApiOverloadedError" if c == "x" else None,

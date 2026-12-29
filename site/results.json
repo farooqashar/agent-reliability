@@ -4,9 +4,9 @@
  "date": "2026-01-01",
  "tries": 3,
  "tasks": [
+  "mvcc-lsm-compaction",
   "react-lead-form",
-  "session-window-debug",
-  "wal-recovery-ordering"
+  "session-window-debug"
  ],
  "models": [
   {
@@ -46,6 +46,26 @@
  ],
  "attempts": {
   "claude-haiku-5-5": {
+   "mvcc-lsm-compaction": [
+    {
+     "outcome": "fail",
+     "cost_usd": 2.76,
+     "seconds": 803,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 3.93,
+     "seconds": 790,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 2.67,
+     "seconds": 1145,
+     "error": null
+    }
+   ],
    "react-lead-form": [
     {
      "outcome": "fail",
@@ -85,29 +105,29 @@
      "seconds": 2963,
      "error": null
     }
-   ],
-   "wal-recovery-ordering": [
-    {
-     "outcome": "fail",
-     "cost_usd": 2.76,
-     "seconds": 803,
-     "error": null
-    },
-    {
-     "outcome": "fail",
-     "cost_usd": 3.93,
-     "seconds": 790,
-     "error": null
-    },
-    {
-     "outcome": "fail",
-     "cost_usd": 2.67,
-     "seconds": 1145,
-     "error": null
-    }
    ]
   },
   "claude-opus-5-6": {
+   "mvcc-lsm-compaction": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.28,
+     "seconds": 2987,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.17,
+     "seconds": 2678,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.64,
+     "seconds": 952,
+     "error": null
+    }
+   ],
    "react-lead-form": [
     {
      "outcome": "pass",
@@ -145,26 +165,6 @@
      "outcome": "pass",
      "cost_usd": 1.22,
      "seconds": 2794,
-     "error": null
-    }
-   ],
-   "wal-recovery-ordering": [
-    {
-     "outcome": "pass",
-     "cost_usd": 1.28,
-     "seconds": 2987,
-     "error": null
-    },
-    {
-     "outcome": "fail",
-     "cost_usd": 1.17,
-     "seconds": 2678,
-     "error": null
-    },
-    {
-     "outcome": "pass",
-     "cost_usd": 1.64,
-     "seconds": 952,
      "error": null
     }
    ]
