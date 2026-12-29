@@ -1,7 +1,7 @@
 {
- "run": "example",
- "sample": true,
- "date": "2026-01-01",
+ "run": "pilot",
+ "sample": false,
+ "date": "2026-12-29",
  "tries": 3,
  "tasks": [
   "mvcc-lsm-compaction",
@@ -12,97 +12,97 @@
   {
    "model": "claude-opus-5-6",
    "graded": 9,
-   "passed": 8,
+   "passed": 7,
    "invalid": 0,
-   "pass_rate": 0.8888888888888888,
+   "pass_rate": 0.7777777777777778,
    "pass_rate_range": [
-    0.5649937852319399,
-    0.9801096286728695
+    0.4525833436728054,
+    0.9367762376877727
    ],
    "complete_tasks": 3,
-   "solved_every_time": 2,
+   "solved_every_time": 1,
    "solved_at_least_once": 3,
-   "cost_usd": 15.75,
-   "cost_per_solve_usd": 1.96875,
-   "median_seconds": 2678
+   "cost_usd": 6.7099462,
+   "cost_per_solve_usd": 0.9585637428571429,
+   "median_seconds": 137.689816
   },
   {
    "model": "claude-haiku-5-5",
-   "graded": 8,
-   "passed": 3,
-   "invalid": 1,
-   "pass_rate": 0.375,
+   "graded": 9,
+   "passed": 4,
+   "invalid": 0,
+   "pass_rate": 0.4444444444444444,
    "pass_rate_range": [
-    0.13684175946152105,
-    0.6942621454161981
+    0.188775429471914,
+    0.7333526542559703
    ],
-   "complete_tasks": 2,
-   "solved_every_time": 0,
-   "solved_at_least_once": 1,
-   "cost_usd": 23.88,
-   "cost_per_solve_usd": 7.96,
-   "median_seconds": 1352.0
+   "complete_tasks": 3,
+   "solved_every_time": 1,
+   "solved_at_least_once": 2,
+   "cost_usd": 1.1748818349999999,
+   "cost_per_solve_usd": 0.29372045874999997,
+   "median_seconds": 211.731829
   }
  ],
  "attempts": {
   "claude-haiku-5-5": {
    "mvcc-lsm-compaction": [
     {
-     "outcome": "fail",
-     "cost_usd": 2.76,
-     "seconds": 803,
+     "outcome": "pass",
+     "cost_usd": 0.019040574999999997,
+     "seconds": 139.668821,
      "error": null
     },
     {
      "outcome": "fail",
-     "cost_usd": 3.93,
-     "seconds": 790,
+     "cost_usd": 0.019833834999999998,
+     "seconds": 143.644624,
      "error": null
     },
     {
      "outcome": "fail",
-     "cost_usd": 2.67,
-     "seconds": 1145,
+     "cost_usd": 0.02592528,
+     "seconds": 211.731829,
      "error": null
     }
    ],
    "react-lead-form": [
     {
-     "outcome": "fail",
-     "cost_usd": 1.87,
-     "seconds": 1190,
+     "outcome": "pass",
+     "cost_usd": 0.29893038,
+     "seconds": 471.998264,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 2.62,
-     "seconds": 2938,
+     "cost_usd": 0.3882645949999998,
+     "seconds": 515.854431,
      "error": null
     },
     {
-     "outcome": "invalid",
-     "cost_usd": 1.93,
-     "seconds": 1340,
-     "error": "ApiOverloadedError"
+     "outcome": "pass",
+     "cost_usd": 0.319697065,
+     "seconds": 499.797194,
+     "error": null
     }
    ],
    "session-window-debug": [
     {
-     "outcome": "pass",
-     "cost_usd": 1.37,
-     "seconds": 1514,
+     "outcome": "fail",
+     "cost_usd": 0.032362925,
+     "seconds": 177.548303,
      "error": null
     },
     {
      "outcome": "fail",
-     "cost_usd": 2.89,
-     "seconds": 2987,
+     "cost_usd": 0.030323795,
+     "seconds": 181.884511,
      "error": null
     },
     {
-     "outcome": "pass",
-     "cost_usd": 3.84,
-     "seconds": 2963,
+     "outcome": "fail",
+     "cost_usd": 0.040503385,
+     "seconds": 229.844601,
      "error": null
     }
    ]
@@ -110,61 +110,61 @@
   "claude-opus-5-6": {
    "mvcc-lsm-compaction": [
     {
-     "outcome": "pass",
-     "cost_usd": 1.28,
-     "seconds": 2987,
-     "error": null
-    },
-    {
      "outcome": "fail",
-     "cost_usd": 1.17,
-     "seconds": 2678,
+     "cost_usd": 0.1955232,
+     "seconds": 71.991275,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 1.64,
-     "seconds": 952,
+     "cost_usd": 0.2510192,
+     "seconds": 81.463394,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.22836920000000002,
+     "seconds": 71.685788,
      "error": null
     }
    ],
    "react-lead-form": [
     {
      "outcome": "pass",
-     "cost_usd": 2.3,
-     "seconds": 886,
+     "cost_usd": 1.8514588,
+     "seconds": 594.149482,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 1.72,
-     "seconds": 2857,
+     "cost_usd": 1.3225832,
+     "seconds": 392.406076,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 2.27,
-     "seconds": 2916,
+     "cost_usd": 1.571591,
+     "seconds": 465.879511,
      "error": null
     }
    ],
    "session-window-debug": [
     {
      "outcome": "pass",
-     "cost_usd": 1.97,
-     "seconds": 1217,
+     "cost_usd": 0.4314948,
+     "seconds": 137.689816,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 2.18,
-     "seconds": 797,
+     "cost_usd": 0.487007,
+     "seconds": 145.699471,
      "error": null
     },
     {
-     "outcome": "pass",
-     "cost_usd": 1.22,
-     "seconds": 2794,
+     "outcome": "fail",
+     "cost_usd": 0.3708998,
+     "seconds": 117.919867,
      "error": null
     }
    ]
