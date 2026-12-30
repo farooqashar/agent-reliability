@@ -27,13 +27,14 @@ jobs:
         with: {persist-credentials: false}
       - run: pipx install uv==0.14.0
       - name: Run
-        timeout-minutes: 335
+        timeout-minutes: 340
         env:
           NAME: ${{ matrix.name }}
           SBX_DOCKER_USERNAME: ${{ secrets.SBX_DOCKER_USERNAME }}
           SBX_DOCKER_PAT: ${{ secrets.SBX_DOCKER_PAT }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: echo yes | ./run.sh "$NAME"
+        # After 5h 25m, stop Harbor the way Ctrl+C does, so it deletes its sandboxes before the next round.
+        run: echo yes | timeout --signal=INT --kill-after=10m 325m ./run.sh "$NAME"
       - name: Score what finished if the run was cut short
         if: failure() || cancelled()
         env: {NAME: "${{ matrix.name }}"}
@@ -47,6 +48,7 @@ jobs:
         with:
           name: ${{ matrix.name }}
           path: ${{ matrix.name }}.json
+          overwrite: true
 
   save:
     needs: run
@@ -58,7 +60,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: {path: results, merge-multiple: true}
       - name: Save the scores on their own branch
-        env: {BRANCH: "scores-${{ github.run_id }}"}
+        env: {BRANCH: "scores-${{ github.run_id }}-${{ github.run_attempt }}"}
         run: |
           git switch -c "$BRANCH"
           git add results

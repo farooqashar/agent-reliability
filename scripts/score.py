@@ -143,10 +143,20 @@ def summarize(attempts, tries):
     }
 
 
+def read_json(path):
+    """A file's contents, or None if it is missing or was cut off while being written."""
+    try:
+        return json.loads(path.read_text())
+    except FileNotFoundError:
+        return None
+    except ValueError:
+        print(f"Skipped {path}: it was cut off while being written.")
+        return None
+
+
 def restarted(job, results):
     """Harbor deletes an attempt it restarts, but keeps its cost in the job total."""
-    total = job / "result.json"  # missing if the job stopped very early
-    stats = json.loads(total.read_text())["stats"] if total.is_file() else {}
+    stats = (read_json(job / "result.json") or {}).get("stats") or {}  # no file if the job stopped very early
     kept = sum((r.get("agent_result") or {}).get("cost_usd") or 0 for r in results)
     return {"attempts": stats.get("n_retries") or 0, "cost_usd": max(0.0, (stats.get("cost_usd") or 0) - kept)}
 
@@ -171,8 +181,8 @@ def export(job):
     """Write one job's scores to its own summary.json. The job may be finished or stopped partway."""
     job = Path(job)
     config = json.loads((job / "config.json").read_text())
-    paths = sorted(job.glob("*/result.json"))
-    results = [json.loads(p.read_text()) for p in paths]
+    found = [(p, read_json(p)) for p in sorted(job.glob("*/result.json"))]
+    paths, results = [p for p, r in found if r], [r for _, r in found if r]
     attempts = [read_attempt(r) for r in results]
     for a, path in zip(attempts, paths):
         if a["cost_usd"] is None:

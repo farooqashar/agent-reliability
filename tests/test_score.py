@@ -140,6 +140,16 @@ def test_rounds_are_scored_together(tmp_path, capsys):
         page([one, one], out)
 
 
+def test_files_cut_off_mid_write_do_not_block_the_rest(tmp_path):
+    for name, text in {"t0": json.dumps(BASE), "t1": json.dumps(BASE)[:50]}.items():
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "result.json").write_text(text)
+    (tmp_path / "config.json").write_text("{}")
+    (tmp_path / "result.json").write_text('{"stats": {"n_re')
+    export(tmp_path)
+    assert json.loads((tmp_path / "summary.json").read_text())["models"][0]["graded"] == 1
+
+
 def test_job_stopped_very_early_can_be_exported(tmp_path):
     (tmp_path / "config.json").write_text("{}")
     export(tmp_path)
