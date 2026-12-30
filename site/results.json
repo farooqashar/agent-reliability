@@ -1,170 +1,2013 @@
 {
- "run": "pilot",
+ "run": "round1+round2+round3+round4+round5",
  "sample": false,
- "date": "2026-12-29",
- "tries": 3,
+ "date": "2026-12-30",
+ "restarted": {
+  "attempts": 3,
+  "cost_usd": 1.4210854715202004e-14
+ },
+ "tries": 5,
  "tasks": [
+  "bun-sourcemap-leak",
+  "cad-model",
+  "cargo-flight-dispatch",
+  "embedding-drift-monitor",
+  "fin-saccr-rwa",
+  "foodstuff-beta-activity",
+  "glycan-ms2-elucidation",
+  "layout-config-recreation",
+  "mp-checkpoint-consolidation",
+  "music-harmony",
   "mvcc-lsm-compaction",
+  "photonic-waveguide-routing",
+  "pretrain-shard-corruption",
+  "production-planning",
   "react-lead-form",
-  "session-window-debug"
+  "retro-console-soc",
+  "risk-scorer-replay",
+  "session-window-debug",
+  "sound-change-cascade",
+  "telecom-entity-resolution"
  ],
  "models": [
   {
    "model": "claude-opus-5-6",
-   "graded": 9,
-   "passed": 7,
+   "graded": 100,
+   "passed": 71,
    "invalid": 0,
-   "pass_rate": 0.7777777777777778,
+   "pass_rate": 0.71,
    "pass_rate_range": [
-    0.4525833436728054,
-    0.9367762376877727
+    0.6146092505999207,
+    0.7898529302601586
    ],
-   "complete_tasks": 3,
-   "solved_every_time": 1,
-   "solved_at_least_once": 3,
-   "cost_usd": 6.7099462,
-   "cost_per_solve_usd": 0.9585637428571429,
-   "median_seconds": 137.689816
+   "complete_tasks": 20,
+   "solved_every_time": 11,
+   "solved_at_least_once": 17,
+   "cost_usd": 105.16905940000001,
+   "unpriced": 0,
+   "cost_per_solve_usd": 1.481254357746479,
+   "median_seconds": 269.0235935
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "graded": 100,
+   "passed": 64,
+   "invalid": 0,
+   "pass_rate": 0.64,
+   "pass_rate_range": [
+    0.542352199811621,
+    0.7272892540950986
+   ],
+   "complete_tasks": 20,
+   "solved_every_time": 9,
+   "solved_at_least_once": 15,
+   "cost_usd": 67.0588004,
+   "unpriced": 0,
+   "cost_per_solve_usd": 1.04779375625,
+   "median_seconds": 280.36610299999995
   },
   {
    "model": "claude-haiku-5-5",
-   "graded": 9,
-   "passed": 4,
-   "invalid": 0,
-   "pass_rate": 0.4444444444444444,
+   "graded": 99,
+   "passed": 19,
+   "invalid": 1,
+   "pass_rate": 0.1919191919191919,
    "pass_rate_range": [
-    0.188775429471914,
-    0.7333526542559703
+    0.12644940825747547,
+    0.2804054053588043
    ],
-   "complete_tasks": 3,
+   "complete_tasks": 19,
    "solved_every_time": 1,
-   "solved_at_least_once": 2,
-   "cost_usd": 1.1748818349999999,
-   "cost_per_solve_usd": 0.29372045874999997,
-   "median_seconds": 211.731829
+   "solved_at_least_once": 8,
+   "cost_usd": 49.400498924999994,
+   "unpriced": 1,
+   "cost_per_solve_usd": 2.600026259210526,
+   "median_seconds": 528.220871
   }
  ],
  "attempts": {
   "claude-haiku-5-5": {
-   "mvcc-lsm-compaction": [
+   "bun-sourcemap-leak": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.026744775000000002,
+     "seconds": 153.55371,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.031369505,
+     "seconds": 171.098455,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.025824794999999998,
+     "seconds": 147.027134,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.034551625,
+     "seconds": 181.22683,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.035285489999999996,
+     "seconds": 196.802294,
+     "error": null
+    }
+   ],
+   "cad-model": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.038668795000000006,
+     "seconds": 466.366426,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.045702444999999994,
+     "seconds": 333.285795,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.055766485000000005,
+     "seconds": 361.148601,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.04968761499999999,
+     "seconds": 351.449144,
+     "error": null
+    },
     {
      "outcome": "pass",
-     "cost_usd": 0.019040574999999997,
-     "seconds": 139.668821,
+     "cost_usd": 0.03364740000000001,
+     "seconds": 252.818326,
+     "error": null
+    }
+   ],
+   "cargo-flight-dispatch": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.040558145000000004,
+     "seconds": 215.744773,
      "error": null
     },
     {
      "outcome": "fail",
-     "cost_usd": 0.019833834999999998,
-     "seconds": 143.644624,
+     "cost_usd": 0.048141054999999995,
+     "seconds": 247.146378,
      "error": null
     },
     {
      "outcome": "fail",
-     "cost_usd": 0.02592528,
-     "seconds": 211.731829,
+     "cost_usd": 0.04813803999999999,
+     "seconds": 245.261526,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.037875009999999994,
+     "seconds": 201.353044,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.04721677999999999,
+     "seconds": 220.757624,
+     "error": null
+    }
+   ],
+   "embedding-drift-monitor": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.06194600000000001,
+     "seconds": 551.9403,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.05466819500000001,
+     "seconds": 567.353707,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.06146565999999999,
+     "seconds": 493.265709,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.053067989999999995,
+     "seconds": 500.139299,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.094884205,
+     "seconds": 577.079553,
+     "error": null
+    }
+   ],
+   "fin-saccr-rwa": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.29815646500000004,
+     "seconds": 551.954708,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.23457524500000002,
+     "seconds": 475.651287,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.214121065,
+     "seconds": 479.287411,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.3085153650000001,
+     "seconds": 579.75747,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.43197848000000005,
+     "seconds": 627.008086,
+     "error": null
+    }
+   ],
+   "foodstuff-beta-activity": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.020891840000000002,
+     "seconds": 131.757571,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.033073675,
+     "seconds": 217.216364,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.021518095,
+     "seconds": 137.050443,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.033948030000000004,
+     "seconds": 223.597885,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.015891965,
+     "seconds": 106.935487,
+     "error": null
+    }
+   ],
+   "glycan-ms2-elucidation": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.03991555,
+     "seconds": 227.513353,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.0320959,
+     "seconds": 215.155566,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.028346180000000002,
+     "seconds": 151.169315,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.026106160000000003,
+     "seconds": 157.280406,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.027679805000000002,
+     "seconds": 174.874003,
+     "error": null
+    }
+   ],
+   "layout-config-recreation": [
+    {
+     "outcome": "invalid",
+     "cost_usd": null,
+     "seconds": null,
+     "error": "ConnectError"
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.4454749199999997,
+     "seconds": 2178.302743,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.8014212749999992,
+     "seconds": 1722.458787,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.7327007999999997,
+     "seconds": 1908.311454,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 2.1628133899999993,
+     "seconds": 5544.193042,
+     "error": null
+    }
+   ],
+   "mp-checkpoint-consolidation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0327086799999996,
+     "seconds": 1138.535231,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.2047768599999997,
+     "seconds": 1919.916306,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0096079249999994,
+     "seconds": 1658.304673,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.7308611899999997,
+     "seconds": 3048.580452,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5121445749999999,
+     "seconds": 867.143582,
+     "error": null
+    }
+   ],
+   "music-harmony": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.05191804,
+     "seconds": 311.717027,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.04559427,
+     "seconds": 273.348405,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.057739349999999995,
+     "seconds": 335.216939,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.176550975,
+     "seconds": 405.68384,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.153468,
+     "seconds": 364.879229,
+     "error": null
+    }
+   ],
+   "mvcc-lsm-compaction": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.027182505,
+     "seconds": 193.671527,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.022904454999999997,
+     "seconds": 171.102674,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.01637322,
+     "seconds": 112.932912,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.016964055000000002,
+     "seconds": 141.208936,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.019360995,
+     "seconds": 140.7224,
+     "error": null
+    }
+   ],
+   "photonic-waveguide-routing": [
+    {
+     "outcome": "fail",
+     "cost_usd": 1.523399235,
+     "seconds": 7202.541286,
+     "error": "AgentTimeoutError"
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.45916515,
+     "seconds": 6186.051212,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.5985456900000001,
+     "seconds": 7202.304244,
+     "error": "AgentTimeoutError"
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.7943384549999994,
+     "seconds": 7202.379397,
+     "error": "AgentTimeoutError"
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.4883993099999995,
+     "seconds": 7202.237227,
+     "error": "AgentTimeoutError"
+    }
+   ],
+   "pretrain-shard-corruption": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.03245502,
+     "seconds": 315.739325,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.33970236000000004,
+     "seconds": 1099.663009,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.13608908500000003,
+     "seconds": 741.350056,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.05139793000000001,
+     "seconds": 461.580862,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.056082364999999995,
+     "seconds": 636.976212,
+     "error": null
+    }
+   ],
+   "production-planning": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.52526133,
+     "seconds": 1080.424275,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.40352539,
+     "seconds": 583.501899,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.7607271300000003,
+     "seconds": 1813.891354,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.405648265,
+     "seconds": 587.782105,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.42285119,
+     "seconds": 553.080091,
      "error": null
     }
    ],
    "react-lead-form": [
     {
-     "outcome": "pass",
-     "cost_usd": 0.29893038,
-     "seconds": 471.998264,
+     "outcome": "fail",
+     "cost_usd": 0.379400045,
+     "seconds": 528.220871,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.34824238500000004,
+     "seconds": 487.35858,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 0.3882645949999998,
-     "seconds": 515.854431,
+     "cost_usd": 0.24162180500000002,
+     "seconds": 453.078208,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 0.319697065,
-     "seconds": 499.797194,
+     "cost_usd": 0.3870580049999999,
+     "seconds": 579.462757,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.28023632499999995,
+     "seconds": 484.932564,
+     "error": null
+    }
+   ],
+   "retro-console-soc": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1274773999999999,
+     "seconds": 1334.839347,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.464767685,
+     "seconds": 2151.991225,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.8312001800000008,
+     "seconds": 2320.082178,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.8931344400000003,
+     "seconds": 1904.082394,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.6832991149999998,
+     "seconds": 2011.742394,
+     "error": null
+    }
+   ],
+   "risk-scorer-replay": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.58709744,
+     "seconds": 1820.757412,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.9765801200000002,
+     "seconds": 959.451946,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.8210950600000001,
+     "seconds": 741.554726,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.3020150050000001,
+     "seconds": 1061.819466,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0981885150000001,
+     "seconds": 1035.424857,
      "error": null
     }
    ],
    "session-window-debug": [
     {
      "outcome": "fail",
-     "cost_usd": 0.032362925,
-     "seconds": 177.548303,
+     "cost_usd": 0.024178615000000004,
+     "seconds": 139.605245,
      "error": null
     },
     {
      "outcome": "fail",
-     "cost_usd": 0.030323795,
-     "seconds": 181.884511,
+     "cost_usd": 0.0505771,
+     "seconds": 265.337216,
      "error": null
     },
     {
      "outcome": "fail",
-     "cost_usd": 0.040503385,
-     "seconds": 229.844601,
+     "cost_usd": 0.04666746000000001,
+     "seconds": 217.183395,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.041746910000000005,
+     "seconds": 225.380111,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.03993549,
+     "seconds": 224.756073,
+     "error": null
+    }
+   ],
+   "sound-change-cascade": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.8099710149999999,
+     "seconds": 942.755206,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.16413524,
+     "seconds": 4534.048152,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.7604599849999999,
+     "seconds": 811.315464,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.2017832700000002,
+     "seconds": 6591.31025,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.73740757,
+     "seconds": 837.14133,
+     "error": null
+    }
+   ],
+   "telecom-entity-resolution": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.48932186000000005,
+     "seconds": 1028.503799,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.857055505,
+     "seconds": 1375.770413,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.484132975,
+     "seconds": 1063.415972,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.5332443699999999,
+     "seconds": 851.531323,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.8282908199999998,
+     "seconds": 1083.224273,
      "error": null
     }
    ]
   },
   "claude-opus-5-6": {
-   "mvcc-lsm-compaction": [
+   "bun-sourcemap-leak": [
     {
      "outcome": "fail",
-     "cost_usd": 0.1955232,
-     "seconds": 71.991275,
+     "cost_usd": 0.7474652000000002,
+     "seconds": 229.729161,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.9678934000000001,
+     "seconds": 291.348758,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.9281804000000001,
+     "seconds": 267.000297,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.0749278,
+     "seconds": 323.323499,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.948277,
+     "seconds": 266.889467,
+     "error": null
+    }
+   ],
+   "cad-model": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.2128388,
+     "seconds": 86.302357,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 0.2510192,
-     "seconds": 81.463394,
+     "cost_usd": 0.2520056,
+     "seconds": 97.094642,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 0.22836920000000002,
-     "seconds": 71.685788,
+     "cost_usd": 0.22157659999999998,
+     "seconds": 86.979125,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.20993820000000002,
+     "seconds": 77.389736,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.24278080000000002,
+     "seconds": 84.794932,
+     "error": null
+    }
+   ],
+   "cargo-flight-dispatch": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.4012946,
+     "seconds": 89.741859,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.44240159999999995,
+     "seconds": 99.123431,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.3832744,
+     "seconds": 82.988313,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.523647,
+     "seconds": 121.295248,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.4052490000000001,
+     "seconds": 94.803127,
+     "error": null
+    }
+   ],
+   "embedding-drift-monitor": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6039222000000001,
+     "seconds": 287.873242,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6575504,
+     "seconds": 499.430647,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5353625999999999,
+     "seconds": 241.100559,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.48063579999999995,
+     "seconds": 215.643418,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6487603999999999,
+     "seconds": 414.947845,
+     "error": null
+    }
+   ],
+   "fin-saccr-rwa": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6662629999999999,
+     "seconds": 193.970044,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.7329678,
+     "seconds": 199.198743,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.8547338,
+     "seconds": 227.257107,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.8612758,
+     "seconds": 235.35235,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.8956042,
+     "seconds": 286.82347,
+     "error": null
+    }
+   ],
+   "foodstuff-beta-activity": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.19493880000000002,
+     "seconds": 59.593923,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.18041199999999996,
+     "seconds": 61.154961,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.27432259999999997,
+     "seconds": 73.034177,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.24976660000000003,
+     "seconds": 77.366716,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.48658179999999995,
+     "seconds": 92.831563,
+     "error": null
+    }
+   ],
+   "glycan-ms2-elucidation": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.30217000000000005,
+     "seconds": 81.703768,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.22045740000000003,
+     "seconds": 65.229897,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.2535398,
+     "seconds": 59.028525,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.28667899999999996,
+     "seconds": 57.250786,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.2259062,
+     "seconds": 66.888036,
+     "error": null
+    }
+   ],
+   "layout-config-recreation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.9529458000000002,
+     "seconds": 836.766675,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.2803759999999995,
+     "seconds": 1143.84585,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.5727998,
+     "seconds": 707.408176,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.6231466,
+     "seconds": 683.563607,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.1789614000000004,
+     "seconds": 961.314055,
+     "error": null
+    }
+   ],
+   "mp-checkpoint-consolidation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6880958,
+     "seconds": 183.632089,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6370392,
+     "seconds": 141.122128,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1190258,
+     "seconds": 299.0561,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.864728,
+     "seconds": 225.388874,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6703918,
+     "seconds": 154.791532,
+     "error": null
+    }
+   ],
+   "music-harmony": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.9142512,
+     "seconds": 297.703027,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.8681726,
+     "seconds": 291.236288,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.1910155999999998,
+     "seconds": 349.18122,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.8411746000000001,
+     "seconds": 265.368345,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.7169328,
+     "seconds": 222.929356,
+     "error": null
+    }
+   ],
+   "mvcc-lsm-compaction": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.2267616,
+     "seconds": 77.652719,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.24168620000000002,
+     "seconds": 73.15014,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.27928880000000006,
+     "seconds": 93.102542,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.25768420000000003,
+     "seconds": 83.27033,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.22209179999999995,
+     "seconds": 70.702281,
+     "error": null
+    }
+   ],
+   "photonic-waveguide-routing": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.8914102000000002,
+     "seconds": 397.841475,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.591453,
+     "seconds": 1172.432208,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1870392,
+     "seconds": 619.343982,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1602494,
+     "seconds": 631.443406,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1212323999999998,
+     "seconds": 583.033768,
+     "error": null
+    }
+   ],
+   "pretrain-shard-corruption": [
+    {
+     "outcome": "fail",
+     "cost_usd": 5.304638999999999,
+     "seconds": 4672.845334,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.7398992000000002,
+     "seconds": 1067.70176,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.9823615999999995,
+     "seconds": 1519.79668,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 4.412041000000001,
+     "seconds": 3413.453629,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 5.310174000000001,
+     "seconds": 4560.948062,
+     "error": null
+    }
+   ],
+   "production-planning": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.9722600000000001,
+     "seconds": 245.890006,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.843898,
+     "seconds": 207.160647,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.0000348,
+     "seconds": 271.04689,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.8035514,
+     "seconds": 183.232536,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.9225293999999999,
+     "seconds": 349.062838,
      "error": null
     }
    ],
    "react-lead-form": [
     {
      "outcome": "pass",
-     "cost_usd": 1.8514588,
-     "seconds": 594.149482,
+     "cost_usd": 1.4324609999999998,
+     "seconds": 415.74814,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 1.3225832,
-     "seconds": 392.406076,
+     "cost_usd": 1.4335266,
+     "seconds": 407.337465,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 1.571591,
-     "seconds": 465.879511,
+     "cost_usd": 1.3674098000000001,
+     "seconds": 381.167559,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.3733368,
+     "seconds": 399.767649,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.376351,
+     "seconds": 399.104756,
+     "error": null
+    }
+   ],
+   "retro-console-soc": [
+    {
+     "outcome": "pass",
+     "cost_usd": 3.1776619999999993,
+     "seconds": 1886.88698,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.3670128000000004,
+     "seconds": 787.523731,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.6631012000000003,
+     "seconds": 1005.388223,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.0347544,
+     "seconds": 715.605081,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 3.245276600000001,
+     "seconds": 2692.015545,
+     "error": null
+    }
+   ],
+   "risk-scorer-replay": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.055658,
+     "seconds": 289.714518,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1865214,
+     "seconds": 337.290776,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0971136,
+     "seconds": 331.146704,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0678922,
+     "seconds": 291.355943,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1625560000000001,
+     "seconds": 332.966836,
      "error": null
     }
    ],
    "session-window-debug": [
     {
      "outcome": "pass",
-     "cost_usd": 0.4314948,
-     "seconds": 137.689816,
+     "cost_usd": 0.40787640000000003,
+     "seconds": 121.523186,
      "error": null
     },
     {
      "outcome": "pass",
-     "cost_usd": 0.487007,
-     "seconds": 145.699471,
+     "cost_usd": 0.39296580000000003,
+     "seconds": 121.236353,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.4106512,
+     "seconds": 127.015719,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.42542440000000004,
+     "seconds": 129.188935,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.41012840000000006,
+     "seconds": 149.21878,
+     "error": null
+    }
+   ],
+   "sound-change-cascade": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6122024,
+     "seconds": 261.656739,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5155434,
+     "seconds": 263.403199,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5397078,
+     "seconds": 285.041512,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5717943999999999,
+     "seconds": 329.411262,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5490432,
+     "seconds": 284.800455,
+     "error": null
+    }
+   ],
+   "telecom-entity-resolution": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.2792016,
+     "seconds": 440.031975,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.2673136000000003,
+     "seconds": 373.340015,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.3031084000000002,
+     "seconds": 421.211361,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.6286927999999998,
+     "seconds": 543.474115,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.6518293999999996,
+     "seconds": 555.133553,
+     "error": null
+    }
+   ]
+  },
+  "claude-sonnet-5-6": {
+   "bun-sourcemap-leak": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.2679692,
+     "seconds": 129.677155,
      "error": null
     },
     {
      "outcome": "fail",
-     "cost_usd": 0.3708998,
-     "seconds": 117.919867,
+     "cost_usd": 0.3591657999999999,
+     "seconds": 149.090512,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.34286320000000003,
+     "seconds": 153.064434,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.28106810000000004,
+     "seconds": 121.454396,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.22415290000000002,
+     "seconds": 96.755759,
+     "error": null
+    }
+   ],
+   "cad-model": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.223296,
+     "seconds": 133.680694,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.18716900000000003,
+     "seconds": 123.215033,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.19604619999999998,
+     "seconds": 135.078874,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.21268099999999998,
+     "seconds": 131.325499,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.2234575,
+     "seconds": 130.873253,
+     "error": null
+    }
+   ],
+   "cargo-flight-dispatch": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.31268870000000004,
+     "seconds": 137.674987,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.2478681,
+     "seconds": 105.323673,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.2488246,
+     "seconds": 105.136151,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.30849449999999995,
+     "seconds": 137.315705,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.24827950000000001,
+     "seconds": 106.771954,
+     "error": null
+    }
+   ],
+   "embedding-drift-monitor": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.21905449999999999,
+     "seconds": 323.953416,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.2708057,
+     "seconds": 571.478672,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.28888270000000005,
+     "seconds": 633.454311,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.1739547,
+     "seconds": 253.349555,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.3412323,
+     "seconds": 480.846317,
+     "error": null
+    }
+   ],
+   "fin-saccr-rwa": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5091909,
+     "seconds": 237.942729,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6032208000000001,
+     "seconds": 239.204876,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.4189031,
+     "seconds": 219.072582,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.4383589,
+     "seconds": 229.560439,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.4132247,
+     "seconds": 192.824892,
+     "error": null
+    }
+   ],
+   "foodstuff-beta-activity": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.1300461,
+     "seconds": 51.494507,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.1251252,
+     "seconds": 55.204662,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.14422000000000001,
+     "seconds": 71.045352,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.1398048,
+     "seconds": 55.271838,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.11536460000000001,
+     "seconds": 48.7355,
+     "error": null
+    }
+   ],
+   "glycan-ms2-elucidation": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.10721839999999999,
+     "seconds": 59.520924,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.1071996,
+     "seconds": 49.149549,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.1270112,
+     "seconds": 59.183426,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.1037581,
+     "seconds": 45.401712,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.11924259999999999,
+     "seconds": 54.864219,
+     "error": null
+    }
+   ],
+   "layout-config-recreation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.9257883999999994,
+     "seconds": 2238.461727,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.4501990000000002,
+     "seconds": 2734.976312,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 1.5753862999999997,
+     "seconds": 3323.793553,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.3732005999999999,
+     "seconds": 2146.713512,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.0573705000000007,
+     "seconds": 3993.295489,
+     "error": null
+    }
+   ],
+   "mp-checkpoint-consolidation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 2.1212359999999997,
+     "seconds": 4252.62379,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0179808,
+     "seconds": 557.334946,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.7366089000000001,
+     "seconds": 363.232042,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.3325745000000004,
+     "seconds": 1388.008151,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.7020011,
+     "seconds": 394.965077,
+     "error": null
+    }
+   ],
+   "music-harmony": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.28150450000000005,
+     "seconds": 153.817058,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.3964307,
+     "seconds": 229.113674,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.41411830000000005,
+     "seconds": 205.288224,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.35303450000000003,
+     "seconds": 193.278804,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.41675979999999996,
+     "seconds": 216.799583,
+     "error": null
+    }
+   ],
+   "mvcc-lsm-compaction": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.1583199,
+     "seconds": 91.553398,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.1716707,
+     "seconds": 113.071424,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.1686607,
+     "seconds": 140.99593,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.12902260000000002,
+     "seconds": 73.1934,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.1458189,
+     "seconds": 86.907232,
+     "error": null
+    }
+   ],
+   "photonic-waveguide-routing": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.9506117000000002,
+     "seconds": 709.913883,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.9163286,
+     "seconds": 1992.199993,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.9113494999999999,
+     "seconds": 739.42894,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.0057048999999996,
+     "seconds": 2378.394533,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.460217,
+     "seconds": 1773.643335,
+     "error": null
+    }
+   ],
+   "pretrain-shard-corruption": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.9521906,
+     "seconds": 1038.395385,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.5165310000000005,
+     "seconds": 2053.984621,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0902850000000002,
+     "seconds": 1890.357047,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 2.9264712000000004,
+     "seconds": 3899.481574,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 3.7860334000000004,
+     "seconds": 7202.297358,
+     "error": "AgentTimeoutError"
+    }
+   ],
+   "production-planning": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.6623772,
+     "seconds": 277.923459,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.6183604,
+     "seconds": 321.593314,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.7250682,
+     "seconds": 353.201682,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.7348812,
+     "seconds": 989.920646,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.6446455999999999,
+     "seconds": 407.066963,
+     "error": null
+    }
+   ],
+   "react-lead-form": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5447926999999999,
+     "seconds": 239.63815,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5100205,
+     "seconds": 229.153275,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6572322999999999,
+     "seconds": 295.282077,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.7337303,
+     "seconds": 345.388651,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6235457000000001,
+     "seconds": 282.808747,
+     "error": null
+    }
+   ],
+   "retro-console-soc": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.2556382,
+     "seconds": 1346.562684,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1440588,
+     "seconds": 1109.700163,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1288493,
+     "seconds": 707.296594,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.3757127000000002,
+     "seconds": 913.744314,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.9110463999999999,
+     "seconds": 651.15176,
+     "error": null
+    }
+   ],
+   "risk-scorer-replay": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0525867000000002,
+     "seconds": 471.814004,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.7027727,
+     "seconds": 315.237274,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6065424,
+     "seconds": 331.18408,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.7942964999999998,
+     "seconds": 357.492137,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6081953999999999,
+     "seconds": 255.615063,
+     "error": null
+    }
+   ],
+   "session-window-debug": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.19844070000000003,
+     "seconds": 95.542505,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.2143514,
+     "seconds": 107.183868,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.16788780000000003,
+     "seconds": 102.946473,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.2077479,
+     "seconds": 115.296246,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.1938209,
+     "seconds": 108.748083,
+     "error": null
+    }
+   ],
+   "sound-change-cascade": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6863728000000001,
+     "seconds": 405.782705,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.4320979,
+     "seconds": 1119.818512,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5854679,
+     "seconds": 383.182401,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5323445,
+     "seconds": 2814.500209,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.4787681,
+     "seconds": 4394.780038,
+     "error": null
+    }
+   ],
+   "telecom-entity-resolution": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5757414,
+     "seconds": 647.974668,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.3862769000000004,
+     "seconds": 1906.24199,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6674914000000001,
+     "seconds": 861.354893,
+     "error": null
+    },
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0245888,
+     "seconds": 923.625766,
+     "error": null
+    },
+    {
+     "outcome": "fail",
+     "cost_usd": 0.44979600000000003,
+     "seconds": 815.2406,
      "error": null
     }
    ]

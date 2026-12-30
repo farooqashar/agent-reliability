@@ -41,6 +41,8 @@ def test_no_passes_and_unknown_cost():
     m = run({("a", "t1"): "FFF"})["models"][0]
     assert m["cost_per_solve_usd"] is None and m["cost_usd"] == 3
     assert run({("a", "t1"): "PPP"}, cost=None)["models"][0]["cost_usd"] is None
+    m = summarize([attempt("a", "t", "pass", 2), attempt("a", "t", "invalid", None, 1)], 2)["models"][0]
+    assert (m["cost_usd"], m["unpriced"]) == (2, 1)  # shown as "$2.00+"
 
 
 def test_wilson():

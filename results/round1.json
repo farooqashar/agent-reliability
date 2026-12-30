@@ -1,0 +1,576 @@
+{
+ "run": "round1",
+ "sample": false,
+ "date": "2026-12-30",
+ "restarted": {
+  "attempts": 2,
+  "cost_usd": 0.0
+ },
+ "tries": 1,
+ "tasks": [
+  "bun-sourcemap-leak",
+  "cad-model",
+  "cargo-flight-dispatch",
+  "embedding-drift-monitor",
+  "fin-saccr-rwa",
+  "foodstuff-beta-activity",
+  "glycan-ms2-elucidation",
+  "layout-config-recreation",
+  "mp-checkpoint-consolidation",
+  "music-harmony",
+  "mvcc-lsm-compaction",
+  "photonic-waveguide-routing",
+  "pretrain-shard-corruption",
+  "production-planning",
+  "react-lead-form",
+  "retro-console-soc",
+  "risk-scorer-replay",
+  "session-window-debug",
+  "sound-change-cascade",
+  "telecom-entity-resolution"
+ ],
+ "models": [
+  {
+   "model": "claude-opus-5-6",
+   "graded": 20,
+   "passed": 14,
+   "invalid": 0,
+   "pass_rate": 0.7,
+   "pass_rate_range": [
+    0.4810232237710206,
+    0.854524726031006
+   ],
+   "complete_tasks": 20,
+   "solved_every_time": 14,
+   "solved_at_least_once": 14,
+   "cost_usd": 22.0443176,
+   "unpriced": 0,
+   "cost_per_solve_usd": 1.5745941142857143,
+   "median_seconds": 253.7733725
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "graded": 20,
+   "passed": 13,
+   "invalid": 0,
+   "pass_rate": 0.65,
+   "pass_rate_range": [
+    0.43285051021946463,
+    0.8188104521320554
+   ],
+   "complete_tasks": 20,
+   "solved_every_time": 13,
+   "solved_at_least_once": 13,
+   "cost_usd": 13.1350646,
+   "unpriced": 0,
+   "cost_per_solve_usd": 1.0103895846153845,
+   "median_seconds": 258.7808045
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "graded": 19,
+   "passed": 3,
+   "invalid": 1,
+   "pass_rate": 0.15789473684210525,
+   "pass_rate_range": [
+    0.055203710399278266,
+    0.3756592764317668
+   ],
+   "complete_tasks": 19,
+   "solved_every_time": 3,
+   "solved_at_least_once": 3,
+   "cost_usd": 8.137252754999999,
+   "unpriced": 1,
+   "cost_per_solve_usd": 2.7124175849999994,
+   "median_seconds": 528.220871
+  }
+ ],
+ "attempts": {
+  "claude-haiku-5-5": {
+   "bun-sourcemap-leak": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.026744775000000002,
+     "seconds": 153.55371,
+     "error": null
+    }
+   ],
+   "cad-model": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.038668795000000006,
+     "seconds": 466.366426,
+     "error": null
+    }
+   ],
+   "cargo-flight-dispatch": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.040558145000000004,
+     "seconds": 215.744773,
+     "error": null
+    }
+   ],
+   "embedding-drift-monitor": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.06194600000000001,
+     "seconds": 551.9403,
+     "error": null
+    }
+   ],
+   "fin-saccr-rwa": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.29815646500000004,
+     "seconds": 551.954708,
+     "error": null
+    }
+   ],
+   "foodstuff-beta-activity": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.020891840000000002,
+     "seconds": 131.757571,
+     "error": null
+    }
+   ],
+   "glycan-ms2-elucidation": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.03991555,
+     "seconds": 227.513353,
+     "error": null
+    }
+   ],
+   "layout-config-recreation": [
+    {
+     "outcome": "invalid",
+     "cost_usd": null,
+     "seconds": null,
+     "error": "ConnectError"
+    }
+   ],
+   "mp-checkpoint-consolidation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0327086799999996,
+     "seconds": 1138.535231,
+     "error": null
+    }
+   ],
+   "music-harmony": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.05191804,
+     "seconds": 311.717027,
+     "error": null
+    }
+   ],
+   "mvcc-lsm-compaction": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.027182505,
+     "seconds": 193.671527,
+     "error": null
+    }
+   ],
+   "photonic-waveguide-routing": [
+    {
+     "outcome": "fail",
+     "cost_usd": 1.523399235,
+     "seconds": 7202.541286,
+     "error": "AgentTimeoutError"
+    }
+   ],
+   "pretrain-shard-corruption": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.03245502,
+     "seconds": 315.739325,
+     "error": null
+    }
+   ],
+   "production-planning": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.52526133,
+     "seconds": 1080.424275,
+     "error": null
+    }
+   ],
+   "react-lead-form": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.379400045,
+     "seconds": 528.220871,
+     "error": null
+    }
+   ],
+   "retro-console-soc": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.1274773999999999,
+     "seconds": 1334.839347,
+     "error": null
+    }
+   ],
+   "risk-scorer-replay": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.58709744,
+     "seconds": 1820.757412,
+     "error": null
+    }
+   ],
+   "session-window-debug": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.024178615000000004,
+     "seconds": 139.605245,
+     "error": null
+    }
+   ],
+   "sound-change-cascade": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.8099710149999999,
+     "seconds": 942.755206,
+     "error": null
+    }
+   ],
+   "telecom-entity-resolution": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.48932186000000005,
+     "seconds": 1028.503799,
+     "error": null
+    }
+   ]
+  },
+  "claude-opus-5-6": {
+   "bun-sourcemap-leak": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.7474652000000002,
+     "seconds": 229.729161,
+     "error": null
+    }
+   ],
+   "cad-model": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.2128388,
+     "seconds": 86.302357,
+     "error": null
+    }
+   ],
+   "cargo-flight-dispatch": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.4012946,
+     "seconds": 89.741859,
+     "error": null
+    }
+   ],
+   "embedding-drift-monitor": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6039222000000001,
+     "seconds": 287.873242,
+     "error": null
+    }
+   ],
+   "fin-saccr-rwa": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6662629999999999,
+     "seconds": 193.970044,
+     "error": null
+    }
+   ],
+   "foodstuff-beta-activity": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.19493880000000002,
+     "seconds": 59.593923,
+     "error": null
+    }
+   ],
+   "glycan-ms2-elucidation": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.30217000000000005,
+     "seconds": 81.703768,
+     "error": null
+    }
+   ],
+   "layout-config-recreation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.9529458000000002,
+     "seconds": 836.766675,
+     "error": null
+    }
+   ],
+   "mp-checkpoint-consolidation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6880958,
+     "seconds": 183.632089,
+     "error": null
+    }
+   ],
+   "music-harmony": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.9142512,
+     "seconds": 297.703027,
+     "error": null
+    }
+   ],
+   "mvcc-lsm-compaction": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.2267616,
+     "seconds": 77.652719,
+     "error": null
+    }
+   ],
+   "photonic-waveguide-routing": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.8914102000000002,
+     "seconds": 397.841475,
+     "error": null
+    }
+   ],
+   "pretrain-shard-corruption": [
+    {
+     "outcome": "fail",
+     "cost_usd": 5.304638999999999,
+     "seconds": 4672.845334,
+     "error": null
+    }
+   ],
+   "production-planning": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.9722600000000001,
+     "seconds": 245.890006,
+     "error": null
+    }
+   ],
+   "react-lead-form": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.4324609999999998,
+     "seconds": 415.74814,
+     "error": null
+    }
+   ],
+   "retro-console-soc": [
+    {
+     "outcome": "pass",
+     "cost_usd": 3.1776619999999993,
+     "seconds": 1886.88698,
+     "error": null
+    }
+   ],
+   "risk-scorer-replay": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.055658,
+     "seconds": 289.714518,
+     "error": null
+    }
+   ],
+   "session-window-debug": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.40787640000000003,
+     "seconds": 121.523186,
+     "error": null
+    }
+   ],
+   "sound-change-cascade": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6122024,
+     "seconds": 261.656739,
+     "error": null
+    }
+   ],
+   "telecom-entity-resolution": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.2792016,
+     "seconds": 440.031975,
+     "error": null
+    }
+   ]
+  },
+  "claude-sonnet-5-6": {
+   "bun-sourcemap-leak": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.2679692,
+     "seconds": 129.677155,
+     "error": null
+    }
+   ],
+   "cad-model": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.223296,
+     "seconds": 133.680694,
+     "error": null
+    }
+   ],
+   "cargo-flight-dispatch": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.31268870000000004,
+     "seconds": 137.674987,
+     "error": null
+    }
+   ],
+   "embedding-drift-monitor": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.21905449999999999,
+     "seconds": 323.953416,
+     "error": null
+    }
+   ],
+   "fin-saccr-rwa": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5091909,
+     "seconds": 237.942729,
+     "error": null
+    }
+   ],
+   "foodstuff-beta-activity": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.1300461,
+     "seconds": 51.494507,
+     "error": null
+    }
+   ],
+   "glycan-ms2-elucidation": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.10721839999999999,
+     "seconds": 59.520924,
+     "error": null
+    }
+   ],
+   "layout-config-recreation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.9257883999999994,
+     "seconds": 2238.461727,
+     "error": null
+    }
+   ],
+   "mp-checkpoint-consolidation": [
+    {
+     "outcome": "pass",
+     "cost_usd": 2.1212359999999997,
+     "seconds": 4252.62379,
+     "error": null
+    }
+   ],
+   "music-harmony": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.28150450000000005,
+     "seconds": 153.817058,
+     "error": null
+    }
+   ],
+   "mvcc-lsm-compaction": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.1583199,
+     "seconds": 91.553398,
+     "error": null
+    }
+   ],
+   "photonic-waveguide-routing": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.9506117000000002,
+     "seconds": 709.913883,
+     "error": null
+    }
+   ],
+   "pretrain-shard-corruption": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.9521906,
+     "seconds": 1038.395385,
+     "error": null
+    }
+   ],
+   "production-planning": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.6623772,
+     "seconds": 277.923459,
+     "error": null
+    }
+   ],
+   "react-lead-form": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5447926999999999,
+     "seconds": 239.63815,
+     "error": null
+    }
+   ],
+   "retro-console-soc": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.2556382,
+     "seconds": 1346.562684,
+     "error": null
+    }
+   ],
+   "risk-scorer-replay": [
+    {
+     "outcome": "pass",
+     "cost_usd": 1.0525867000000002,
+     "seconds": 471.814004,
+     "error": null
+    }
+   ],
+   "session-window-debug": [
+    {
+     "outcome": "fail",
+     "cost_usd": 0.19844070000000003,
+     "seconds": 95.542505,
+     "error": null
+    }
+   ],
+   "sound-change-cascade": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.6863728000000001,
+     "seconds": 405.782705,
+     "error": null
+    }
+   ],
+   "telecom-entity-resolution": [
+    {
+     "outcome": "pass",
+     "cost_usd": 0.5757414,
+     "seconds": 647.974668,
+     "error": null
+    }
+   ]
+  }
+ }
+}

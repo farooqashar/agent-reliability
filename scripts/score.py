@@ -119,8 +119,9 @@ def summarize(attempts, tries):
             if len(got) >= tries:
                 full.append(got)
         # Invalid attempts cost money too, so they stay in the bill.
-        costs = [a["cost_usd"] for a in mine]
-        cost = sum(costs) if costs and None not in costs else None
+        # One lost to a dropped connection has no known cost, so the total is then a minimum.
+        costs = [a["cost_usd"] for a in mine if a["cost_usd"] is not None]
+        cost = sum(costs) if costs else None
         times = [a["seconds"] for a in graded if a["seconds"] is not None]
         rows.append({
             "model": model,
@@ -130,7 +131,7 @@ def summarize(attempts, tries):
             "complete_tasks": len(full),
             "solved_every_time": sum(all(g) for g in full),
             "solved_at_least_once": sum(any(g) for g in full),
-            "cost_usd": cost,
+            "cost_usd": cost, "unpriced": len(mine) - len(costs),
             "cost_per_solve_usd": cost / passes if cost is not None and passes else None,
             "median_seconds": statistics.median(times) if times else None,
         })
@@ -163,7 +164,7 @@ def restarted(job, results):
 
 def report(data):
     for r in data["models"]:
-        cost = "cost unknown" if r["cost_usd"] is None else f"${r['cost_usd']:.2f}"
+        cost = "cost unknown" if r["cost_usd"] is None else f"${r['cost_usd']:.2f}" + ("+" if r["unpriced"] else "")
         print(f"{r['model']}: {r['passed']}/{r['graded']} passed, {r['solved_every_time']}/{r['complete_tasks']} "
               f"tasks solved every time, {r['invalid']} not graded, {cost}")
         for outcome, label in (("fail", "failed"), ("invalid", "not graded")):

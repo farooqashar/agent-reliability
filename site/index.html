@@ -36,17 +36,17 @@ th,td{text-align:left;padding:14px 16px 14px 0;border-top:1px solid var(--line);
 <section class="band"><div class="in"><h2>Every attempt</h2><p>Each square is one fresh attempt at the same task. A filled tick passed all of the task's tests, and an empty cross did not. A dot means the attempt couldn't be graded, so it isn't counted.</p>
 <div class="scroll"><table id="grid"></table></div></div></section>
 <section class="band lower"><div class="in"><h2>Cost and time</h2><div class="scroll"><table id="costs"></table></div>
-<p class="note">Cost is estimated from Claude usage at list prices. It includes failed and ungraded attempts and leaves out sandbox time. The likely range is a 95% interval that treats attempts as independent, so with few tasks it understates the real uncertainty.<span id="lost"></span></p></div></section>
+<p class="note">Cost is estimated from Claude usage at list prices. It includes failed and ungraded attempts and leaves out sandbox time. A plus sign means an attempt lost its connection and its cost is unknown, so the true figure is slightly higher. The likely range is a 95% interval that treats attempts as independent, so with few tasks it understates the real uncertainty.<span id="lost"></span></p></div></section>
 <section class="band lower"><div class="in"><h2>How it works</h2><div class="how">
-<p>Tasks come unchanged from <a href="https://github.com/harbor-framework/terminal-bench">Terminal-Bench 4.1</a>, a public benchmark. A task counts as passed only if all of its tests pass.</p>
-<p>Every attempt starts in a new Docker cloud sandbox, run with <a href="https://github.com/laude-institute/harbor">Harbor</a>. Nothing carries over between attempts.</p>
+<p>Tasks come unchanged from <a href="https://github.com/harbor-framework/terminal-bench">Terminal-Bench 4.1</a>, a public benchmark. A task counts as passed only if all of its tests pass. The tasks were picked for variety from those that could be graded reliably here, not at random.</p>
+<p>Every attempt starts in a new Docker cloud sandbox, run with <a href="https://github.com/laude-institute/harbor">Harbor</a>. Nothing carries over between attempts. An attempt stops after 2 hours or $8, and unfinished work is graded as it stands. The benchmark itself allows 8 hours, so these scores can't be compared with its official ones.</p>
 <p>Models are ranked by the share of tasks solved on every try, then by overall pass rate. Models may have seen public tasks in training, which can lift scores.</p>
 </div></div></section></main>
 <div id="tip" role="status" hidden></div>
 <script>{
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const NAMES={'claude-opus-5-6':'Claude Opus 5.6','claude-sonnet-5-6':'Claude Sonnet 5.6','claude-haiku-5-5':'Claude Haiku 5.5'};
-const name=m=>NAMES[m]||m,pct=x=>x==null?'n/a':Math.round(x*100)+'%',usd=x=>x==null?'n/a':'$'+x.toFixed(2),mins=s=>s==null?'n/a':s<60?Math.round(s)+' sec':Math.round(s/60)+' min';
+const name=m=>NAMES[m]||m,pct=x=>x==null?'n/a':Math.round(x*100)+'%',usd=x=>x==null?'n/a':'$'+x.toFixed(2),least=(m,x)=>usd(x)+(x!=null&&m.unpriced?'+':''),mins=s=>s==null?'n/a':s<60?Math.round(s)+' sec':Math.round(s/60)+' min';
 const words=t=>{t=t.replaceAll('-',' ');return t.startsWith('mvcc lsm ')?'MVCC LSM'+t.slice(8):t[0].toUpperCase()+t.slice(1)};
 const LABEL={pass:['✓','Passed'],fail:['✕','Failed'],invalid:['·','Not graded']};
 const tableHTML=(head,rows)=>`<thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody>`;
@@ -58,8 +58,8 @@ function draw(d){
  const bar=(l,v,t,hot)=>`<div><span>${l}</span><b>${t}</b></div><div class="bar ${hot}"><i style="width:${(v||0)*100}%"></i></div>`;
  $('models').innerHTML=ms.map(m=>{const n=m.complete_tasks;return `<div><h3>${esc(name(m.model))}</h3><div class="big">${pct(rate(m))}</div><p>of tasks solved every time</p><div class="pair">${bar('Solved at least once',n?m.solved_at_least_once/n:0,`${m.solved_at_least_once} of ${n}`,'')}${bar('Solved every time',rate(m),`${m.solved_every_time} of ${n}`,'hot')}</div></div>`}).join('');
  $('grid').innerHTML=tableHTML(['Task',...ms.map(m=>esc(name(m.model)))],d.tasks.map(t=>[esc(words(t)),...ms.map(m=>`<div class="tries">${d.attempts[m.model][t].map((a,i)=>{const [s,l]=LABEL[a.outcome],tip=`Try ${i+1}: ${l}. ${usd(a.cost_usd)}, ${mins(a.seconds)}${a.error?'. '+a.error:''}`;return `<button class="try ${esc(a.outcome)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${s}</button>`}).join('')}</div>`)]));
- const l=d.restarted;$('lost').textContent=l&&(l.attempts||l.cost_usd>=.005)?` Attempts that were stopped or restarted cost another ${usd(l.cost_usd)}, not included above.`:'';
- $('costs').innerHTML=tableHTML(['Model','Attempts passed','Likely range','Cost per solve','Total cost','Typical time','Not graded'],ms.map(m=>[esc(name(m.model)),`${m.passed} of ${m.graded}`,m.pass_rate_range?m.pass_rate_range.map(pct).join(' to '):'n/a',usd(m.cost_per_solve_usd),usd(m.cost_usd),mins(m.median_seconds),m.invalid]));
+ const l=d.restarted;$('lost').textContent=l&&l.cost_usd>=.005?` Attempts that were stopped or restarted cost another ${usd(l.cost_usd)}, not included above.`:'';
+ $('costs').innerHTML=tableHTML(['Model','Attempts passed','Likely range','Cost per solve','Total cost','Typical time','Not graded'],ms.map(m=>[esc(name(m.model)),`${m.passed} of ${m.graded}`,m.pass_rate_range?m.pass_rate_range.map(pct).join(' to '):'n/a',least(m,m.cost_per_solve_usd),least(m,m.cost_usd),mins(m.median_seconds),m.invalid]));
 }
 const tip=$('tip'),show=e=>{const b=e.target.closest?.('.try');tip.hidden=!b;if(!b)return;tip.textContent=b.dataset.tip;const q=b.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,q.left+q.width/2-w/2))+'px';tip.style.top=(q.top>70?q.top-tip.offsetHeight-6:q.bottom+6)+'px'};
 for(const ev of ['pointerover','focusin','click'])addEventListener(ev,show);addEventListener('scroll',()=>tip.hidden=true,true);
