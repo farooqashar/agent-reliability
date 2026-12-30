@@ -134,3 +134,18 @@ def test_rounds_are_scored_together(tmp_path, capsys):
     capsys.readouterr()
     export([tmp_path / "round1"], tmp_path / "out.json")
     assert "cost $3.00 on top" in capsys.readouterr().out
+
+    # The page is replaced only when some task has all of its repeated tries graded.
+    page = tmp_path / "page.json"
+    export([tmp_path / "round1"], page=page)
+    export([tmp_path / "round1", empty], page=page)
+    assert not page.exists() and (tmp_path / "round1" / "summary.json").exists()
+    export([tmp_path / "round1", tmp_path / "round2"], page=page)
+    assert page.exists()
+
+    # Cost of deleted attempts shows even if the round has no finished attempt left.
+    (empty / "result.json").write_text(json.dumps({"stats": {"n_retries": 0, "cost_usd": 5}}))
+    export([tmp_path / "round2", empty], tmp_path / "out.json")
+    assert json.loads((tmp_path / "out.json").read_text())["restarted"]["cost_usd"] == 5
+    (empty / "result.json").unlink()
+    export([tmp_path / "round2", empty], tmp_path / "out.json")

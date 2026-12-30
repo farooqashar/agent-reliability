@@ -31,7 +31,5 @@ awake=(); command -v caffeinate >/dev/null && awake=(caffeinate -i)
 ${awake[@]+"${awake[@]}"} "${cmd[@]}"
 # The rounds are tries of the same tasks, so they are scored together.
 jobs=("jobs/$name"); [[ "$name" == round* ]] && jobs=(jobs/round*/config.json) && jobs=("${jobs[@]%/config.json}")
-# One try per task says nothing about reliability, so it must not replace what the site shows.
-out=site/results.json
-if [ ${#jobs[@]} -eq 1 ] && grep -q '^n_samples: 1$' "$config"; then out="jobs/$name/summary.json"; fi
-uv run --quiet scripts/score.py export "${jobs[@]}" --out "$out"
+# Replaces the page's results only when tasks have repeated tries. Otherwise writes a summary in jobs/.
+uv run --quiet scripts/score.py export "${jobs[@]}"
