@@ -3,14 +3,14 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 name="${1:-}"; config="runs/$name.yaml"
+[[ "$name" == round[2-9] ]] && config=runs/round1.yaml  # every round is one more try with the same settings
 [ -n "$name" ] && [ -f "$config" ] || { echo "Usage: ./run.sh <name of a file in runs/>"; exit 2; }
 command -v uv >/dev/null || { echo "Install uv first: https://docs.astral.sh/uv/"; exit 2; }
-[ -f .env ] || { echo "Copy .env.example to .env and fill it in first."; exit 2; }
-set -a; . ./.env; set +a
+if [ -f .env ]; then set -a; . ./.env; set +a; fi  # on GitHub the values come from the repo's secrets
 
 needed=(SBX_DOCKER_USERNAME SBX_DOCKER_PAT)
 grep -q 'claude-code' "$config" && needed+=(ANTHROPIC_API_KEY)
-for v in "${needed[@]}"; do [ -n "${!v:-}" ] || { echo "$v is empty in .env"; exit 2; }; done
+for v in "${needed[@]}"; do [ -n "${!v:-}" ] || { echo "$v is missing. Copy .env.example to .env and fill it in."; exit 2; }; done
 
 harbor=(uvx --python 3.13 --from 'harbor[sbx]==0.32.0' harbor)
 if [ -f "jobs/$name/config.json" ]; then
@@ -21,7 +21,7 @@ if [ -f "jobs/$name/config.json" ]; then
   cmd=("${harbor[@]}" job resume -p "jobs/$name" -f CancelledError -f ConnectError)
 else
   uv run --quiet scripts/score.py plan "$config"
-  cmd=("${harbor[@]}" run -c "$config" --yes)
+  cmd=("${harbor[@]}" run -c "$config" --job-name "$name" --yes)
 fi
 read -r -p "Start this run? It uses paid credits. Type yes: " answer
 [ "$answer" = yes ] || { echo "Stopped. Nothing was started."; exit 1; }
@@ -29,7 +29,5 @@ read -r -p "Start this run? It uses paid credits. Type yes: " answer
 # Keep a Mac awake while the run is going.
 awake=(); command -v caffeinate >/dev/null && awake=(caffeinate -i)
 ${awake[@]+"${awake[@]}"} "${cmd[@]}"
-# The rounds are tries of the same tasks, so they are scored together.
-jobs=("jobs/$name"); [[ "$name" == round* ]] && jobs=(jobs/round*/config.json) && jobs=("${jobs[@]%/config.json}")
-# Replaces the page's results only when tasks have repeated tries. Otherwise writes a summary in jobs/.
-uv run --quiet scripts/score.py export "${jobs[@]}"
+uv run --quiet scripts/score.py export "jobs/$name"
+[ "$name" != pilot ] || uv run --quiet scripts/score.py page jobs/pilot/summary.json

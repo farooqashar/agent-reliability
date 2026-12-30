@@ -5,7 +5,8 @@
 """Plan a run, or turn Harbor's results into site/results.json.
 
     score.py plan runs/pilot.yaml
-    score.py export jobs/round1 jobs/round2 [--out file]    (several jobs are scored together)
+    score.py export jobs/round1             writes jobs/round1/summary.json
+    score.py page round1.json round2.json   scores summaries together for the page
 
 Only numbers leave the jobs folder: no transcripts, commands or keys.
 """
@@ -142,48 +143,31 @@ def summarize(attempts, tries):
     }
 
 
+def read_json(path):
+    """A file's contents, or None if it is missing or was cut off while being written."""
+    try:
+        return json.loads(path.read_text())
+    except FileNotFoundError:
+        return None
+    except ValueError:
+        print(f"Skipped {path}: it was cut off while being written.")
+        return None
+
+
 def restarted(job, results):
     """Harbor deletes an attempt it restarts, but keeps its cost in the job total."""
-    total = job / "result.json"  # missing if the job stopped very early
-    stats = json.loads(total.read_text())["stats"] if total.is_file() else {}
+    stats = (read_json(job / "result.json") or {}).get("stats") or {}  # no file if the job stopped very early
     kept = sum((r.get("agent_result") or {}).get("cost_usd") or 0 for r in results)
     return {"attempts": stats.get("n_retries") or 0, "cost_usd": max(0.0, (stats.get("cost_usd") or 0) - kept)}
 
 
-def load(job):
-    """Attempts of one finished or partly finished job, its planned tries and what restarts cost."""
-    config = json.loads((job / "config.json").read_text())
-    paths = sorted(job.glob("*/result.json"))
-    results = [json.loads(p.read_text()) for p in paths]
-    attempts = [read_attempt(r) for r in results]
-    for a, path in zip(attempts, paths):
-        if a["cost_usd"] is None:
-            a["cost_usd"] = cost_from_log(path.parent / "agent" / "claude-code.txt")
-    return attempts, config.get("n_samples") or config.get("n_attempts") or 1, restarted(job, results)
-
-
-def export(job_dirs, out=None, page=ROOT / "site" / "results.json"):
-    """Score jobs together. Without out, replaces the page's results only if they show reliability."""
-    jobs = [Path(j) for j in job_dirs]
-    loaded = [load(j) for j in jobs]
-    attempts = [a for got, _, _ in loaded for a in got]
-    if not attempts:
-        sys.exit(f"No finished attempts in {', '.join(map(str, jobs))}")
-    tries = sum(n for _, n, _ in loaded)
-    lost_attempts = {k: sum(r[k] for _, _, r in loaded) for k in ("attempts", "cost_usd")}
-    data = {"run": "+".join(j.name for j in jobs), "sample": False,
-            "date": max(a["started_at"] for a in attempts)[:10], "restarted": lost_attempts,
-            **summarize(attempts, tries)}
-    if out is None:
-        repeated = tries > 1 and any(m["complete_tasks"] for m in data["models"])
-        out = page if repeated else jobs[0] / "summary.json"
-    out.write_text(json.dumps(data, indent=1) + "\n")
+def report(data):
     for r in data["models"]:
         cost = "cost unknown" if r["cost_usd"] is None else f"${r['cost_usd']:.2f}"
         print(f"{r['model']}: {r['passed']}/{r['graded']} passed, {r['solved_every_time']}/{r['complete_tasks']} "
               f"tasks solved every time, {r['invalid']} not graded, {cost}")
         for outcome, label in (("fail", "failed"), ("invalid", "not graded")):
-            hit = [t for t, tries_ in data["attempts"][r["model"]].items() if any(a["outcome"] == outcome for a in tries_)]
+            hit = [t for t, tries in data["attempts"][r["model"]].items() if any(a["outcome"] == outcome for a in tries)]
             if hit:
                 print(f"  {label} at least once: {', '.join(hit)}")
     # Harbor counts its own retries, but not attempts redone by continuing a stopped run.
@@ -191,6 +175,42 @@ def export(job_dirs, out=None, page=ROOT / "site" / "results.json"):
     if lost["attempts"] or lost["cost_usd"] >= 0.005:
         print(f"Attempts that were stopped or restarted cost ${lost['cost_usd']:.2f} on top of the costs above "
               f"({lost['attempts']} automatic retries)")
+
+
+def export(job):
+    """Write one job's scores to its own summary.json. The job may be finished or stopped partway."""
+    job = Path(job)
+    config = json.loads((job / "config.json").read_text())
+    found = [(p, read_json(p)) for p in sorted(job.glob("*/result.json"))]
+    paths, results = [p for p, r in found if r], [r for _, r in found if r]
+    attempts = [read_attempt(r) for r in results]
+    for a, path in zip(attempts, paths):
+        if a["cost_usd"] is None:
+            a["cost_usd"] = cost_from_log(path.parent / "agent" / "claude-code.txt")
+    data = {"run": job.name, "sample": False,
+            "date": max((a["started_at"] for a in attempts), default="")[:10], "restarted": restarted(job, results),
+            **summarize(attempts, config.get("n_samples") or config.get("n_attempts") or 1)}
+    out = job / "summary.json"
+    out.write_text(json.dumps(data, indent=1) + "\n")
+    report(data)
+    print(f"Wrote {out}")
+
+
+def page(files, out=ROOT / "site" / "results.json"):
+    """Score several summaries as tries of the same tasks, and show them on the page if they show reliability."""
+    parts = [json.loads(Path(f).read_text()) for f in files]
+    if len({p["run"] for p in parts}) < len(parts):
+        sys.exit("The same run was given twice.")
+    attempts = [{**a, "model": m, "task": t, "started_at": f"{i:03}"}
+                for i, p in enumerate(parts) for m, tasks in p["attempts"].items() for t, got in tasks.items() for a in got]
+    data = {"run": "+".join(p["run"] for p in parts), "sample": False, "date": max(p["date"] for p in parts),
+            "restarted": {k: sum(p["restarted"][k] for p in parts) for k in ("attempts", "cost_usd")},
+            **summarize(attempts, sum(p["tries"] for p in parts))}
+    if data["tries"] < 2 or not any(m["complete_tasks"] for m in data["models"]):
+        print("The page was not changed: no task has all of its repeated tries graded yet.")
+        return
+    report(data)
+    out.write_text(json.dumps(data, indent=1) + "\n")
     print(f"Wrote {out}")
 
 
@@ -212,9 +232,9 @@ if __name__ == "__main__":
     match sys.argv[1:]:
         case ["plan", path]:
             plan(path)
-        case ["export", *jobs, "--out", out] if jobs:
-            export(jobs, Path(out))
-        case ["export", *jobs] if jobs:
-            export(jobs)
+        case ["export", job]:
+            export(job)
+        case ["page", *files] if files:
+            page(files)
         case _:
             sys.exit(__doc__)

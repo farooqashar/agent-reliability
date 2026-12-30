@@ -4,7 +4,7 @@ Most leaderboards ask whether an AI coding agent can solve a task. This one asks
 
 Each model gets several fresh attempts at the same coding tasks. The results page shows how many tasks it solved at least once, how many it solved on every try, and what each solved task cost.
 
-> **Status:** no real run yet. The numbers in `site/results.json` are made up to show the layout, and the page says so.
+> **Status:** the page shows a small pilot: two models, three tasks, three tries. A run with 20 tasks, three models and five tries is under way.
 
 ## How it works
 
@@ -21,10 +21,18 @@ You need [uv](https://docs.astral.sh/uv/), a Docker account with Cloud Sandboxes
 2. Run `cp .env.example .env` and fill in the three values. Git ignores `.env`.
 3. Run `./run.sh check`. It tests the setup with the benchmark's own solutions and uses no Claude tokens. All three should pass.
 4. Run `./run.sh pilot`. It shows the number of attempts and the spending cap, then waits for you to type `yes`.
-5. For the full run, start with `./run.sh candidates`. It tries 24 tasks with the benchmark's own solutions, uses no Claude tokens, and lists any task that can't be graded. Then `./run.sh round1` gives each of the 20 chosen tasks one try per model, to measure the cost. `./run.sh round2` and `./run.sh round3` add two more tries each, and all rounds are scored together.
+5. For the full run, start with `./run.sh candidates`. It tries 24 tasks with the benchmark's own solutions, uses no Claude tokens, and lists any task that can't be graded. Then `./run.sh round1` gives each of the 20 chosen tasks one try per model, to measure the cost. `./run.sh round2` to `round5` each add one more try with the same settings. `uv run scripts/score.py page` with all the rounds' `summary.json` files scores them together for the page.
 6. Run `python3 -m http.server -d site` and open http://localhost:8000.
 
-If a run is interrupted, run the same command again. It keeps the finished attempts, does the missing ones, and redoes any that were stopped or lost connection.
+### Without your computer
+
+The **Run benchmark** workflow does the same on GitHub's machines, which are free for public repositories. Add the three values as [repository secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets), then start it from the Actions tab. It saves only the scores, on a branch named `scores-` and the run's number. Transcripts are deleted with the machine.
+
+A round cut off at GitHub's time limit keeps its finished attempts, but can't be continued there.
+
+### Interrupted runs
+
+On your own computer, if a run is interrupted, run the same command again. It keeps the finished attempts, does the missing ones, and redoes any that were stopped or lost connection.
 
 ## Rules for counting
 
