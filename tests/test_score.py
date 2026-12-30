@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
-from score import cost_from_log, export, read_attempt, restarted, summarize, wilson
+from score import cost_from_log, export, page, read_attempt, restarted, summarize, wilson
 
 
 def attempt(model, task, outcome, cost=1.0, i=0):
@@ -103,49 +103,44 @@ def test_cost_of_restarted_attempts_is_reported(tmp_path):
 
 
 def test_rounds_are_scored_together(tmp_path, capsys):
-    def job(name, samples, rewards):
+    def job(name, rewards, spent=1):
+        d = tmp_path / name
+        d.mkdir()
         for i, reward in enumerate(rewards):
-            d = tmp_path / name / f"t{i}"
-            d.mkdir(parents=True)
-            (d / "result.json").write_text(json.dumps({
+            (d / f"t{i}").mkdir()
+            (d / f"t{i}" / "result.json").write_text(json.dumps({
                 "agent_info": {"name": "a"}, "task_name": "t", "reward_valid": True, "agent_result": {"cost_usd": 1},
-                "verifier_result": {"rewards": {"reward": reward}}, "started_at": f"2026-01-0{i + 1}T00:00:00Z"}))
-        (tmp_path / name).mkdir(exist_ok=True)
-        (tmp_path / name / "config.json").write_text(json.dumps({"n_samples": samples}))
-        (tmp_path / name / "result.json").write_text(json.dumps({"stats": {"n_retries": 0, "cost_usd": samples}}))
-        return tmp_path / name
+                "verifier_result": {"rewards": {"reward": reward}}, "started_at": "2026-01-01T00:00:00Z"}))
+        (d / "config.json").write_text(json.dumps({"n_samples": 1}))
+        (d / "result.json").write_text(json.dumps({"stats": {"n_retries": 0, "cost_usd": spent}}))
+        export(d)
+        return d / "summary.json"
 
-    export([job("round1", 1, [1]), job("round2", 2, [1, 0])], tmp_path / "out.json")
-    got = json.loads((tmp_path / "out.json").read_text())
-    m = got["models"][0]
-    assert (got["tries"], m["graded"], m["passed"]) == (3, 3, 2)
-    assert (m["complete_tasks"], m["solved_every_time"], m["solved_at_least_once"]) == (1, 0, 1)
-
-    # A round stopped before its first result adds planned tries but must not block the others.
-    empty = job("round3", 2, [])
-    export([tmp_path / "round1", tmp_path / "round2", empty], tmp_path / "out.json")
-    m = json.loads((tmp_path / "out.json").read_text())["models"][0]
-    assert (m["graded"], m["complete_tasks"]) == (3, 0)
-    with pytest.raises(SystemExit):
-        export([empty], tmp_path / "out.json")
-
+    out = tmp_path / "page.json"
+    one, two = job("round1", [1]), job("round2", [0], spent=4)
     # Money spent on attempts that were stopped and redone shows even without automatic retries.
-    (tmp_path / "round1" / "result.json").write_text(json.dumps({"stats": {"n_retries": 0, "cost_usd": 4}}))
-    capsys.readouterr()
-    export([tmp_path / "round1"], tmp_path / "out.json")
     assert "cost $3.00 on top" in capsys.readouterr().out
 
-    # The page is replaced only when some task has all of its repeated tries graded.
-    page = tmp_path / "page.json"
-    export([tmp_path / "round1"], page=page)
-    export([tmp_path / "round1", empty], page=page)
-    assert not page.exists() and (tmp_path / "round1" / "summary.json").exists()
-    export([tmp_path / "round1", tmp_path / "round2"], page=page)
-    assert page.exists()
+    # One try says nothing about reliability, so it must not replace the page.
+    page([one], out)
+    # Nor may a round that stopped before its first result, but its cost is still kept.
+    empty = job("round3", [], spent=5)
+    assert json.loads(empty.read_text())["restarted"]["cost_usd"] == 5
+    page([one, empty], out)
+    assert not out.exists()
 
-    # Cost of deleted attempts shows even if the round has no finished attempt left.
-    (empty / "result.json").write_text(json.dumps({"stats": {"n_retries": 0, "cost_usd": 5}}))
-    export([tmp_path / "round2", empty], tmp_path / "out.json")
-    assert json.loads((tmp_path / "out.json").read_text())["restarted"]["cost_usd"] == 5
-    (empty / "result.json").unlink()
-    export([tmp_path / "round2", empty], tmp_path / "out.json")
+    page([one, two], out)
+    got = json.loads(out.read_text())
+    m = got["models"][0]
+    assert (got["tries"], m["graded"], m["passed"], m["cost_usd"]) == (2, 2, 1, 2)
+    assert (m["complete_tasks"], m["solved_every_time"], m["solved_at_least_once"]) == (1, 0, 1)
+    assert [a["outcome"] for a in got["attempts"]["a"]["t"]] == ["pass", "fail"]
+    assert got["restarted"]["cost_usd"] == 3
+    with pytest.raises(SystemExit):
+        page([one, one], out)
+
+
+def test_job_stopped_very_early_can_be_exported(tmp_path):
+    (tmp_path / "config.json").write_text("{}")
+    export(tmp_path)
+    assert json.loads((tmp_path / "summary.json").read_text())["models"] == []
