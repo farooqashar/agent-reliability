@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
-from score import cost_from_log, read_attempt, restarted, summarize, wilson
+from score import cost_from_log, export, read_attempt, restarted, summarize, wilson
 
 
 def attempt(model, task, outcome, cost=1.0, i=0):
@@ -100,3 +100,22 @@ def test_cost_of_restarted_attempts_is_reported(tmp_path):
     (tmp_path / "result.json").write_text(json.dumps({"stats": {"n_retries": 1, "cost_usd": 8.0}}))
     kept = [{"agent_result": {"cost_usd": 3.0}}, {"agent_result": {"cost_usd": None}}, {"agent_result": None}]
     assert restarted(tmp_path, kept) == {"attempts": 1, "cost_usd": 5.0}
+
+
+def test_rounds_are_scored_together(tmp_path):
+    def job(name, samples, rewards):
+        for i, reward in enumerate(rewards):
+            d = tmp_path / name / f"t{i}"
+            d.mkdir(parents=True)
+            (d / "result.json").write_text(json.dumps({
+                "agent_info": {"name": "a"}, "task_name": "t", "reward_valid": True, "agent_result": {"cost_usd": 1},
+                "verifier_result": {"rewards": {"reward": reward}}, "started_at": f"2026-01-0{i + 1}T00:00:00Z"}))
+        (tmp_path / name / "config.json").write_text(json.dumps({"n_samples": samples}))
+        (tmp_path / name / "result.json").write_text(json.dumps({"stats": {"n_retries": 0, "cost_usd": samples}}))
+        return tmp_path / name
+
+    export([job("round1", 1, [1]), job("round2", 2, [1, 0])], tmp_path / "out.json")
+    got = json.loads((tmp_path / "out.json").read_text())
+    m = got["models"][0]
+    assert (got["tries"], m["graded"], m["passed"]) == (3, 3, 2)
+    assert (m["complete_tasks"], m["solved_every_time"], m["solved_at_least_once"]) == (1, 0, 1)

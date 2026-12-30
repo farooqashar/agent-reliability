@@ -5,7 +5,7 @@
 """Plan a run, or turn Harbor's results into site/results.json.
 
     score.py plan runs/pilot.yaml
-    score.py export jobs/pilot [output file]
+    score.py export jobs/round1 jobs/round2 [--out file]    (several jobs are scored together)
 
 Only numbers leave the jobs folder: no transcripts, commands or keys.
 """
@@ -149,20 +149,28 @@ def restarted(job, results):
     return {"attempts": stats.get("n_retries") or 0, "cost_usd": max(0.0, (stats.get("cost_usd") or 0) - kept)}
 
 
-def export(job_dir, out):
-    job = Path(job_dir)
+def load(job):
+    """Attempts of one finished or partly finished job, its planned tries and what restarts cost."""
     paths = sorted(job.glob("*/result.json"))
     results = [json.loads(p.read_text()) for p in paths]
     if not results:
         sys.exit(f"No finished attempts in {job}")
     config = json.loads((job / "config.json").read_text())
-    tries = config.get("n_samples") or config.get("n_attempts") or 1
     attempts = [read_attempt(r) for r in results]
     for a, path in zip(attempts, paths):
         if a["cost_usd"] is None:
             a["cost_usd"] = cost_from_log(path.parent / "agent" / "claude-code.txt")
-    data = {"run": job.name, "sample": False,
-            "date": max(a["started_at"] for a in attempts)[:10], "restarted": restarted(job, results),
+    return attempts, config.get("n_samples") or config.get("n_attempts") or 1, restarted(job, results)
+
+
+def export(job_dirs, out):
+    jobs = [Path(j) for j in job_dirs]
+    loaded = [load(j) for j in jobs]
+    attempts = [a for got, _, _ in loaded for a in got]
+    tries = sum(n for _, n, _ in loaded)
+    lost_attempts = {k: sum(r[k] for _, _, r in loaded) for k in ("attempts", "cost_usd")}
+    data = {"run": "+".join(j.name for j in jobs), "sample": False,
+            "date": max(a["started_at"] for a in attempts)[:10], "restarted": lost_attempts,
             **summarize(attempts, tries)}
     out.write_text(json.dumps(data, indent=1) + "\n")
     for r in data["models"]:
@@ -196,9 +204,9 @@ if __name__ == "__main__":
     match sys.argv[1:]:
         case ["plan", path]:
             plan(path)
-        case ["export", job]:
-            export(job, ROOT / "site" / "results.json")
-        case ["export", job, out]:
-            export(job, Path(out))
+        case ["export", *jobs, "--out", out] if jobs:
+            export(jobs, Path(out))
+        case ["export", *jobs] if jobs:
+            export(jobs, ROOT / "site" / "results.json")
         case _:
             sys.exit(__doc__)
