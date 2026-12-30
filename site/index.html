@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent reliability</title>
+<meta name="description" content="How often AI coding agents solve the same task every time, not just once.">
+<meta property="og:title" content="Agent reliability">
+<meta property="og:description" content="How often AI coding agents solve the same task every time, not just once.">
 <meta name="claude:search" content="A leaderboard of how reliably AI coding agents solve the same task over repeated attempts. It ranks models by how many tasks they solve every single time, shows every attempt as a pass or fail square, and compares cost per solved task. Blue and white report with a grid of attempts.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +43,7 @@ th,td{text-align:left;padding:14px 16px 14px 0;border-top:1px solid var(--line);
 <section class="band lower"><div class="in"><h2>How it works</h2><div class="how">
 <p>Tasks come unchanged from <a href="https://github.com/harbor-framework/terminal-bench">Terminal-Bench 4.1</a>, a public benchmark. A task counts as passed only if all of its tests pass. The tasks were picked for variety from those that could be graded reliably here, not at random.</p>
 <p>Every attempt starts in a new Docker cloud sandbox, run with <a href="https://github.com/laude-institute/harbor">Harbor</a>. Nothing carries over between attempts. An attempt stops after 2 hours or $8, and unfinished work is graded as it stands. The benchmark itself allows 8 hours, so these scores can't be compared with its official ones.</p>
-<p>Models are ranked by the share of tasks solved on every try, then by overall pass rate. Models may have seen public tasks in training, which can lift scores.</p>
+<p>Models are ranked by the share of tasks solved on every try, then by overall pass rate. Models may have seen public tasks in training, which can lift scores. The code and every round's scores are <a href="https://github.com/farooqashar/agent-reliability">on GitHub</a>.</p>
 </div></div></section></main>
 <div id="tip" role="status" hidden></div>
 <script>{
