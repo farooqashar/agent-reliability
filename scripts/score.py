@@ -151,22 +151,22 @@ def restarted(job, results):
 
 def load(job):
     """Attempts of one finished or partly finished job, its planned tries and what restarts cost."""
+    config = json.loads((job / "config.json").read_text())
     paths = sorted(job.glob("*/result.json"))
     results = [json.loads(p.read_text()) for p in paths]
-    if not results:
-        sys.exit(f"No finished attempts in {job}")
-    config = json.loads((job / "config.json").read_text())
     attempts = [read_attempt(r) for r in results]
     for a, path in zip(attempts, paths):
         if a["cost_usd"] is None:
             a["cost_usd"] = cost_from_log(path.parent / "agent" / "claude-code.txt")
-    return attempts, config.get("n_samples") or config.get("n_attempts") or 1, restarted(job, results)
+    return attempts, config.get("n_samples") or config.get("n_attempts") or 1, restarted(job, results) if results else {"attempts": 0, "cost_usd": 0.0}
 
 
 def export(job_dirs, out):
     jobs = [Path(j) for j in job_dirs]
     loaded = [load(j) for j in jobs]
     attempts = [a for got, _, _ in loaded for a in got]
+    if not attempts:
+        sys.exit(f"No finished attempts in {', '.join(map(str, jobs))}")
     tries = sum(n for _, n, _ in loaded)
     lost_attempts = {k: sum(r[k] for _, _, r in loaded) for k in ("attempts", "cost_usd")}
     data = {"run": "+".join(j.name for j in jobs), "sample": False,
@@ -181,8 +181,11 @@ def export(job_dirs, out):
             hit = [t for t, tries_ in data["attempts"][r["model"]].items() if any(a["outcome"] == outcome for a in tries_)]
             if hit:
                 print(f"  {label} at least once: {', '.join(hit)}")
-    if lost := data["restarted"]["attempts"]:
-        print(f"Restarted after a technical failure: {lost} attempts, ${data['restarted']['cost_usd']:.2f} on top of the costs above")
+    # Harbor counts its own retries, but not attempts redone by continuing a stopped run.
+    lost = data["restarted"]
+    if lost["attempts"] or lost["cost_usd"] >= 0.005:
+        print(f"Attempts that were stopped or restarted cost ${lost['cost_usd']:.2f} on top of the costs above "
+              f"({lost['attempts']} automatic retries)")
     print(f"Wrote {out}")
 
 
@@ -190,11 +193,11 @@ def plan(path):
     import yaml
     c = yaml.safe_load(Path(path).read_text())
     n = len(c["tasks"]) * c.get("n_samples", 1)
-    print(f"{Path(path).stem}: {len(c['tasks'])} tasks x {c.get('n_samples', 1)} tries")
+    print(f"{c['job_name']}: {len(c['tasks'])} tasks x {c.get('n_samples', 1)} tries")
     ceiling = 0.0
     for a in c["agents"]:
         cap = (a.get("kwargs") or {}).get("max_budget_usd")
-        print(f"  {a.get('model_name', a['name'])}: {n} attempts" + (f", stops at ${cap} each" if cap else ""))
+        print(f"  {a.get('model_name') or a['name']}: {n} attempts" + (f", stops at ${cap} each" if cap else ""))
         if a["name"] == "claude-code":
             ceiling = math.inf if cap is None else ceiling + n * float(cap)
     print(f"Claude spending cap before retries: {'NONE SET' if ceiling == math.inf else f'${ceiling:.0f}'}")

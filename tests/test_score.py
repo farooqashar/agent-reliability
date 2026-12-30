@@ -102,7 +102,7 @@ def test_cost_of_restarted_attempts_is_reported(tmp_path):
     assert restarted(tmp_path, kept) == {"attempts": 1, "cost_usd": 5.0}
 
 
-def test_rounds_are_scored_together(tmp_path):
+def test_rounds_are_scored_together(tmp_path, capsys):
     def job(name, samples, rewards):
         for i, reward in enumerate(rewards):
             d = tmp_path / name / f"t{i}"
@@ -110,6 +110,7 @@ def test_rounds_are_scored_together(tmp_path):
             (d / "result.json").write_text(json.dumps({
                 "agent_info": {"name": "a"}, "task_name": "t", "reward_valid": True, "agent_result": {"cost_usd": 1},
                 "verifier_result": {"rewards": {"reward": reward}}, "started_at": f"2026-01-0{i + 1}T00:00:00Z"}))
+        (tmp_path / name).mkdir(exist_ok=True)
         (tmp_path / name / "config.json").write_text(json.dumps({"n_samples": samples}))
         (tmp_path / name / "result.json").write_text(json.dumps({"stats": {"n_retries": 0, "cost_usd": samples}}))
         return tmp_path / name
@@ -119,3 +120,17 @@ def test_rounds_are_scored_together(tmp_path):
     m = got["models"][0]
     assert (got["tries"], m["graded"], m["passed"]) == (3, 3, 2)
     assert (m["complete_tasks"], m["solved_every_time"], m["solved_at_least_once"]) == (1, 0, 1)
+
+    # A round stopped before its first result adds planned tries but must not block the others.
+    empty = job("round3", 2, [])
+    export([tmp_path / "round1", tmp_path / "round2", empty], tmp_path / "out.json")
+    m = json.loads((tmp_path / "out.json").read_text())["models"][0]
+    assert (m["graded"], m["complete_tasks"]) == (3, 0)
+    with pytest.raises(SystemExit):
+        export([empty], tmp_path / "out.json")
+
+    # Money spent on attempts that were stopped and redone shows even without automatic retries.
+    (tmp_path / "round1" / "result.json").write_text(json.dumps({"stats": {"n_retries": 0, "cost_usd": 4}}))
+    capsys.readouterr()
+    export([tmp_path / "round1"], tmp_path / "out.json")
+    assert "cost $3.00 on top" in capsys.readouterr().out
