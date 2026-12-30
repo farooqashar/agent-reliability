@@ -144,7 +144,8 @@ def summarize(attempts, tries):
 
 def restarted(job, results):
     """Harbor deletes an attempt it restarts, but keeps its cost in the job total."""
-    stats = json.loads((job / "result.json").read_text())["stats"]
+    total = job / "result.json"  # missing if the job stopped very early
+    stats = json.loads(total.read_text())["stats"] if total.is_file() else {}
     kept = sum((r.get("agent_result") or {}).get("cost_usd") or 0 for r in results)
     return {"attempts": stats.get("n_retries") or 0, "cost_usd": max(0.0, (stats.get("cost_usd") or 0) - kept)}
 
@@ -158,10 +159,11 @@ def load(job):
     for a, path in zip(attempts, paths):
         if a["cost_usd"] is None:
             a["cost_usd"] = cost_from_log(path.parent / "agent" / "claude-code.txt")
-    return attempts, config.get("n_samples") or config.get("n_attempts") or 1, restarted(job, results) if results else {"attempts": 0, "cost_usd": 0.0}
+    return attempts, config.get("n_samples") or config.get("n_attempts") or 1, restarted(job, results)
 
 
-def export(job_dirs, out):
+def export(job_dirs, out=None, page=ROOT / "site" / "results.json"):
+    """Score jobs together. Without out, replaces the page's results only if they show reliability."""
     jobs = [Path(j) for j in job_dirs]
     loaded = [load(j) for j in jobs]
     attempts = [a for got, _, _ in loaded for a in got]
@@ -172,6 +174,9 @@ def export(job_dirs, out):
     data = {"run": "+".join(j.name for j in jobs), "sample": False,
             "date": max(a["started_at"] for a in attempts)[:10], "restarted": lost_attempts,
             **summarize(attempts, tries)}
+    if out is None:
+        repeated = tries > 1 and any(m["complete_tasks"] for m in data["models"])
+        out = page if repeated else jobs[0] / "summary.json"
     out.write_text(json.dumps(data, indent=1) + "\n")
     for r in data["models"]:
         cost = "cost unknown" if r["cost_usd"] is None else f"${r['cost_usd']:.2f}"
@@ -210,6 +215,6 @@ if __name__ == "__main__":
         case ["export", *jobs, "--out", out] if jobs:
             export(jobs, Path(out))
         case ["export", *jobs] if jobs:
-            export(jobs, ROOT / "site" / "results.json")
+            export(jobs)
         case _:
             sys.exit(__doc__)
