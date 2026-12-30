@@ -4,6 +4,8 @@ Most leaderboards ask whether an AI coding agent can solve a task. This one asks
 
 Each model gets several fresh attempts at the same coding tasks. The results page shows how many tasks it solved at least once, how many it solved on every try, and what each solved task cost.
 
+**[See the results](https://farooqashar.github.io/agent-reliability/)**
+
 > **Results:** 20 tasks, three models, five tries each, run on 29 and 30 December 2026. See `site/results.json`, or `results/` for each round.
 
 ## How it works
@@ -11,7 +13,7 @@ Each model gets several fresh attempts at the same coding tasks. The results pag
 - **Tasks:** 20 tasks from [Terminal-Bench 4.1](https://github.com/harbor-framework/terminal-bench), used unchanged and pinned to one commit. None are copied here.
 - **Attempts:** [Harbor](https://github.com/laude-institute/harbor) starts each one in a new Docker cloud sandbox, runs Claude Code, then grades the result in a second clean sandbox.
 - **Scoring:** `scripts/score.py` turns Harbor's results into `site/results.json`. Only numbers are published, never transcripts.
-- **Page:** `site/index.html` is a static page with no build step.
+- **Page:** `site/index.html` is a static page with no build step. The **Publish page** workflow puts it on GitHub Pages when it changes on `main`.
 
 ## Run it
 
